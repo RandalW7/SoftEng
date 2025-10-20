@@ -26,3 +26,8 @@ Database config:
 ```bash
 flask run --debug
 ```
+
+## API
+- POST /api/chat
+  - body: {'chat': 'chat content'}
+  - response: {'response': 'chat response'}

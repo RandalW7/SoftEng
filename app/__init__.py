@@ -1,7 +1,9 @@
 from flask import Flask
 from .extensions import db, migrate
 from .routers import main_bp, api_bp
+from dotenv import load_dotenv
 
+load_dotenv()
 app = Flask(__name__)
 
 # app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql+psycopg2://用户名:密码@主机地址/数据库名'
