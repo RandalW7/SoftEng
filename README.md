@@ -16,6 +16,12 @@ flask db migrate
 flask db upgrade
 ```
 
+Database config:
+- username: agent_user
+- password: endbackagent
+- database name: agentbackend
+- host address: localhost
+
 ## Run
 ```bash
 flask run --debug
