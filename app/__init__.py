@@ -1,6 +1,6 @@
 from flask import Flask
-from flask_migrate import Migrate
-from flask_sqlalchemy import SQLAlchemy
+from .extensions import db, migrate
+from .routers import main_bp, api_bp
 
 app = Flask(__name__)
 
@@ -17,5 +17,8 @@ app.config["SQLALCHEMY_DATABASE_URI"] = (
 )
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-db = SQLAlchemy(app)
-migrate = Migrate(app, db)
+db.init_app(app)
+migrate.init_app(app, db)
+
+app.register_blueprint(main_bp)
+app.register_blueprint(api_bp)
