@@ -1,2 +1,22 @@
 # AgentBackend
 
+## Setup
+Platform: Linux x86-64  
+Conda environment  
+```bash
+conda create -n agentbackend python==3.13
+conda activate agentbackend
+pip install -r requirements.txt
+```
+
+Database init
+```bash
+flask db init
+flask db migrate
+flask db upgrade
+```
+
+## Run
+```bash
+flask run --debug
+```
