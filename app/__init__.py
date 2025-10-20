@@ -4,12 +4,6 @@ from .routers import main_bp, api_bp
 
 app = Flask(__name__)
 
-
-@app.route("/")
-def hello_world():
-    return "<p>Hello, World!</p>"
-
-
 # app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql+psycopg2://用户名:密码@主机地址/数据库名'
 # Use MySQL in development
 app.config["SQLALCHEMY_DATABASE_URI"] = (
