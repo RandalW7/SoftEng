@@ -11,7 +11,7 @@ api_key = os.getenv("API_KEY")
 client = OpenAI(base_url=endpoint, api_key=api_key)
 
 
-def chat_with_LLM(chat: str):
+def chat_with_LLM(chat: str) -> str:
     return (
         client.chat.completions.create(
             model=LLM_name,
@@ -25,4 +25,4 @@ def chat_with_LLM(chat: str):
         )
         .choices[0]
         .message.content
-    )
+    ) or (_ for _ in ()).throw(ValueError("LLM response is None."))
