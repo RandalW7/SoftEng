@@ -1,6 +1,5 @@
 from flask import Blueprint, jsonify, request
-from app.extensions import db
-from app.LLM import chat_with_LLM
+from app.NPCs import NPCs
 
 api_bp = Blueprint("api", __name__, url_prefix="/api")
 
@@ -8,4 +7,6 @@ api_bp = Blueprint("api", __name__, url_prefix="/api")
 @api_bp.route("/chat", methods=["POST"])
 def forward_chat():
     data: dict = request.get_json()
-    return jsonify({"response": chat_with_LLM(data["chat"])})
+    return jsonify({"response": NPCs[data['npc']].chat(data['chat'])})
+
+
