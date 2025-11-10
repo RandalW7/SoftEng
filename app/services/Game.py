@@ -1,13 +1,15 @@
 from .User import User
 from .Guardian import Guardian
 from .Stage import Stage
+from .Scene import Scene
 
 class Manager:
     def __init__(self):
-        self.User = User()
-        self.npclist = []
+        self.User = User() # 用 evidence.json 初始化
+        self.npclist = [] # 用 FanMinMiN.json等初始化
         self.guardian = Guardian()
-        self.stage = Stage()
+        self.stage = Stage() 
+        self.scene = Scene() # 用 scene.json 初始化
     
     def chat(self, npc_name:str, question:str) -> str:
         pass
