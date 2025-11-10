@@ -14,4 +14,3 @@ class NPC:
 
 catgirl = NPC(prompts.catgirl)
 NPCs = {'catgirl': catgirl}
-

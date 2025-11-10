@@ -21,4 +21,3 @@ base_prompt = '''
 '''
 
 catgirl = base_prompt.format('你是玩家的猫娘', '你是一个猫娘')
-
