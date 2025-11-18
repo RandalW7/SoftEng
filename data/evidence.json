@@ -36,22 +36,6 @@
 		"content": "白井霆承认一时冲动掐住Rose脖子，之后被吓跑。",
 		"ifAchivementTrigger": false
 	  }
-	],
-
-	"achievement": [
-	  {
-		"id": 1,
-		"name": "姐友妹恭",
-		"description": "发现Rose与范敏敏是亲姐妹。",
-		"evidence": 407		
-	  },
-	  {
-		"id": 2,
-		"name": "爱情买卖",
-		"description": "发现崔安彦刻意接近邓达岭的原因",
-		"evidence": 502
-	  }
-	]
-	
+	] 
   }
   

@@ -1,17 +1,20 @@
 {
 	"scenes": [
 	  {
-		"id": 0,
 		"name": "舞厅大厅",
-		"time": "19:00",
-		"description": "舞厅灯光昏暗，舞女登台演出，观众席人声鼎沸。此处为案发前的主要场景。",
-		"triggers": [111, 112, 113]
+		"description": "灯光昏暗，人声鼎沸。",
+		"objects": [
+		  { "id": "rose_stage", "label": "舞台", "evidence": null },
+		  { "id": "door_to_backstage", "label": "通往后台的门", "evidence": 111 }
+		]
 	  },
 	  {
-		"id": 1,
 		"name": "准备室",
-		"description": "舞女更衣与休息的地方，案发现场。可触发关键线索与尸体勘察。",
-		"triggers": [303, 304, 622]
+		"description": "舞女更衣休息的地方。",
+		"objects": [
+		  { "id": "broken_cup", "label": "碎掉的杯子", "evidence": 111 },
+		  { "id": "flower_pot", "label": "倒掉的花盆", "evidence": 112 }
+		]
 	  }
 	]
   }
