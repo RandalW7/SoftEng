@@ -1,9 +1,11 @@
 import os
 from openai import OpenAI
 import logging
+from dotenv import load_dotenv
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger()
+load_dotenv()
 
 endpoint: str = os.getenv("ENDPOINT", default="https://madmodel.cs.tsinghua.edu.cn/v1")
 LLM_name: str = os.getenv("LLM_NAME", default="DeepSeek-R1-671B")
@@ -17,7 +19,7 @@ client = OpenAI(base_url=endpoint, api_key=api_key)
 
 def chat_with_LLM(system_prompt: str, chat: str) -> str:
     response = (
-            client.chat.completions.create(
+        client.chat.completions.create(
             model=LLM_name,
             temperature=temperature,
             presence_penalty=repetition_penalty,
@@ -30,9 +32,9 @@ def chat_with_LLM(system_prompt: str, chat: str) -> str:
         .choices[0]
         .message.content
     ) or (_ for _ in ()).throw(ValueError("LLM response is None."))
-    left = response.find('{')
-    right = response.rfind('}')
-    response = response[left: right + 1]
-    logging.info(response)
+    logger.info(response)
+    left = response.find("{")
+    right = response.rfind("}")
+    response = response[left : right + 1]
+    # logging.info(response)
     return response
-

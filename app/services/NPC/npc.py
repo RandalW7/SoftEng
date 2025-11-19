@@ -4,7 +4,7 @@ from . import prompts
 
 
 class NPC:
-    def __init__(self, _sys_prompt) -> None:
+    def __init__(self, _sys_prompt: str) -> None:
         self.sys_prompt: str = _sys_prompt
         self.like: int = 0
 
@@ -14,7 +14,3 @@ class NPC:
         return response_body.get("reply") or (_ for _ in ()).throw(
             ValueError("Invalid NPC response format!")
         )
-
-
-catgirl = NPC(prompts.catgirl)
-NPCs = {"catgirl": catgirl}

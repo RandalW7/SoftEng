@@ -1,3 +1,3 @@
-from .npc import NPCs
+from .maker import NPCs
 
-__all__ = ['NPCs']
+__all__ = ["NPCs"]

@@ -1,0 +1,24 @@
+from . import prompts
+import json
+from .npc import NPC
+
+npc_names = ["FanMinMin"]
+
+
+def make_npc(name: str, dest: dict[str, NPC]) -> None:
+    with open(f"./data/{name}.json", "r") as npc_data:
+        npc_json: dict = json.loads(npc_data.read())
+    npc_promts = prompts.base_prompt.format(
+        settings=prompts.settings,
+        character=npc_json["character"],
+    )
+    dest[name] = NPC(npc_promts)
+
+
+NPCs: dict[str, NPC] = {}
+for name in npc_names:
+    make_npc(name, NPCs)
+
+NPCs["catgirl"] = NPC(
+    prompts.base_prompt.format(settings="你是玩家的猫娘", character="你是一个猫娘")
+)
