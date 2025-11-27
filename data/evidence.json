@@ -1,54 +1,770 @@
 {
 	"evidences": [
 		{
-			"id": 111,
+			"id": "001",
+			"series": 0,
+			"name": "你的回忆：关于死者",
+			"type": "回忆",
+			"trigger": [],
+			"content": "19：00演出开始，这是你第一次见到Rose，也是最后一次。她的脸上带着面纱，在舞厅昏暗的灯光照射下显露出一种朦胧的美感，表演持续了半小时。Rose等人下台不久，准备室传来叶文潇等舞女的尖叫声，你等人闻声赶到，发现Rose倒在准备室内自己的专用间里，已经死亡。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "002",
+			"series": 0,
+			"name": "你的回忆：关于萧定昂",
+			"type": "回忆",
+			"trigger": [],
+			"content": "萧定昂是自己的友人，二者通过朋友相识，实际上互相并不熟悉。案发当天萧定昂约了一众朋友在舞厅聚会，18：00来到舞厅二楼与众人聚会，18：30由于工作暂时离开，19：00回到二楼，5分钟后下楼上厕所，19：10与白井霆一同回到二楼你处，此后一直到发现尸体萧定昂都未离开。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "003",
+			"series": 0,
+			"name": "你的回忆：关于白井霆",
+			"type": "回忆",
+			"trigger": [],
+			"content": "白井霆是萧定昂当天邀请前来聚会的众人之一。在简单的闲聊之下你得知，白井霆原本是一个街头混混，后靠着和邓达岭的母亲远房亲戚的关系在伪政府中混了个文书闲职，仍是一幅整日无所事事的惫懒模样。白井霆特别喜欢Rose，常常为了观看Rose的演出来舞厅闲逛。其在你之前就已经来到舞厅，19：30萧定昂离开后白井霆等人便散开在舞厅内，约18：55回到二楼，后19：05离开，约5分钟后同萧定昂一同返回。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "004",
+			"series": 0,
+			"name": "你的回忆：关于邓达岭",
+			"type": "回忆",
+			"trigger": [],
+			"content": "你与邓达岭并不相识，但你却认识邓达岭，不如说在场各位一定都认识邓达岭。邓达岭是当地知名的银行家，年纪轻轻时就继承了万贯家财，并且能力和相貌都很出众，但时至今日也未娶妻，倒是很喜欢这家舞厅，经常前来。似乎他和众舞女当中的某人关系密切。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "101",
 			"series": 1,
-			"name": "地上的陶瓷碎片",
+			"name": "萧定昂的证言：Rose的印象",
+			"type": "证言",
+			"trigger": [],
+			"content": "Rose平常尖酸刻薄，给人印象奇差。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "102",
+			"series": 1,
+			"name": "邓达岭的证言：Rose的印象",
+			"type": "证言",
+			"trigger": [],
+			"content": "Rose给人印象还不错。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "103",
+			"series": 1,
+			"name": "叶文潇的证言：Rose的印象",
+			"type": "证言",
+			"trigger": [],
+			"content": "Rose为人不错，但好像和范敏敏关系不和。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "104",
+			"series": 1,
+			"name": "范敏敏的证言：Rose的印象",
+			"type": "证言",
+			"trigger": [],
+			"content": "Rose平常总是打压别人，没事找事。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "111",
+			"series": 1,
+			"name": "现场勘察1：陶瓷碎片",
 			"type": "现场勘察",
 			"trigger": [
-				101,
-				102,
-				103,
-				104
+				"101",
+				"102",
+				"103",
+				"104"
 			],
 			"content": "地上有几块陶瓷碎片，看上去像是一个水杯的碎片。",
 			"ifAchivementTrigger": false
 		},
 		{
-			"id": 113,
+			"id": "112",
+			"series": 1,
+			"name": "现场勘察2：花盆",
+			"type": "现场勘察",
+			"trigger": [
+				"101",
+				"102",
+				"103",
+				"104"
+			],
+			"content": "窗台旁边有一个花盆倒在地上，里面没有植物，只有一点土。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "113",
 			"series": 1,
 			"name": "尸体勘察",
 			"type": "现场勘察",
 			"trigger": [
-				101,
-				102,
-				103,
-				104
+				"101",
+				"102",
+				"103",
+				"104"
 			],
 			"content": "死者嘴唇青紫，口内有异味，颈部有掐痕。根据尸体体温，死亡时间不超过一个小时。",
 			"ifAchivementTrigger": false
 		},
 		{
-			"id": 303,
-			"series": 3,
-			"name": "关于杯子",
+			"id": "201",
+			"series": 2,
+			"name": "萧定昂的证言：今晚的行动",
 			"type": "证言",
-			"trigger": [
-				111
-			],
-			"content": "叶文潇称碎掉的杯子是Rose的杯子，她每次上台前都会喝一杯蜂蜜水。",
+			"trigger": [],
+			"content": "因为工作在舞女上台之前去后台看了一下。",
 			"ifAchivementTrigger": false
 		},
 		{
-			"id": 705,
+			"id": "202",
+			"series": 2,
+			"name": "白井霆的证言：今晚的行动",
+			"type": "证言",
+			"trigger": [],
+			"content": "早来了十分钟，并且萧定昂不在时他也不在。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "203",
+			"series": 2,
+			"name": "崔安彦的证言：今晚的行动",
+			"type": "证言",
+			"trigger": [],
+			"content": "与邓达岭一起于18:20到了之后，一直在一起。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "204",
+			"series": 2,
+			"name": "邓达岭的证言：今晚的行动",
+			"type": "证言",
+			"trigger": [],
+			"content": "18:20与崔安彦一起到舞厅，18:30-18:40二人一直在一楼，18:40因为上洗手间二人分开了一会儿，19:00演出开始时二人在一起。19:20崔安彦去上洗手间了。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "205",
+			"series": 2,
+			"name": "叶文潇的证言：今晚的行动",
+			"type": "证言",
+			"trigger": [],
+			"content": "18:15到舞厅，中间发现Rose和范敏敏闹起来被外人看到了，之后自己就一直在舞台附近闲逛。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "206",
+			"series": 2,
+			"name": "范敏敏的证言：今晚的行动",
+			"type": "证言",
+			"trigger": [],
+			"content": "18:10分到舞厅，后与Rose发生争执，被Rose打了导致上不了台，之后一直待在自己的专用间休息。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "301",
+			"series": 3,
+			"name": "白井霆的证言：Rose亲近邓达岭",
+			"type": "证言",
+			"trigger": [],
+			"content": "有很多人都喜欢Rose，不过Rose很亲近邓达岭。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "302",
+			"series": 3,
+			"name": "邓达岭的证言：和叶文潇从小认识",
+			"type": "证言",
+			"trigger": [],
+			"content": "和叶文潇从小认识。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "303",
+			"series": 3,
+			"name": "叶文潇的证言：关于杯子",
+			"type": "证言",
+			"trigger": [
+				"111"
+			],
+			"content": "碎掉的杯子是Rose的杯子，她每次上台前都用这个喝一杯蜂蜜水。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "304",
+			"series": 3,
+			"name": "范敏敏的证言：关于花盆",
+			"type": "证言",
+			"trigger": [
+				"112"
+			],
+			"content": "花盆是叶文潇养夹竹桃的花盆，一直摆在窗台上。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "305",
+			"series": 3,
+			"name": "白井霆的证言：关于Rose和范敏敏吵架",
+			"type": "证言",
+			"trigger": [
+				"205"
+			],
+			"content": "18:30的时候Rose和范敏敏动手，白井霆上前劝架。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "306",
+			"series": 3,
+			"name": "叶文潇的证言：关于Rose和范敏敏吵架",
+			"type": "证言",
+			"trigger": [
+				"205"
+			],
+			"content": "18:20的时候Rose和范敏敏开始拌嘴，十分钟后动手。Rose上台表演时状态不太对。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "307",
+			"series": 3,
+			"name": "范敏敏的证言：与Rose吵架",
+			"type": "证言",
+			"trigger": [],
+			"content": "自己与Rose吵架之后就再也没见过Rose，自己今晚也没上台。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "311",
+			"series": 3,
+			"name": "服务生甲的证言",
+			"type": "证言",
+			"trigger": [
+				"301",
+				"302",
+				"303",
+				"304",
+				"305",
+				"306",
+				"307"
+			],
+			"content": "我看那个女人（崔安彦）好早……不到18：00就来了吧，一开始是和那个戴金丝眼镜的，后来是和那个穿马褂的，难道是有啥奸情？",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "312",
+			"series": 3,
+			"name": "某位观众的证言",
+			"type": "证言",
+			"trigger": [
+				"301",
+				"302",
+				"303",
+				"304",
+				"305",
+				"306",
+				"307"
+			],
+			"content": "今天Rose怎么还带了面纱呢，她往常根本不会戴面纱的啊。说起来今天她歌也没唱几首，难道是出什么事了？不知道其他舞女知不知道发生了什么。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "313",
+			"series": 3,
+			"name": "舞女甲的证言",
+			"type": "证言",
+			"trigger": [
+				"301",
+				"302",
+				"303",
+				"304",
+				"305",
+				"306",
+				"307"
+			],
+			"content": "虽然Rose平时人不错，但好像对我们这些人没什么兴趣，气势上让人不太好接近，就跟个大小姐一样。但她好像和范敏敏早就认识，两个人同时来的舞厅，那时两人好像就认识，这么说起来仔细一看这俩人眉眼生的也有几分相似，不会……。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "401",
+			"series": 4,
+			"name": "邓达岭的证言：和Rose的关系",
+			"type": "证言",
+			"trigger": [
+				"301"
+			],
+			"content": "和Rose只是偶尔遇到说两句话，二人没什么关系。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "402",
+			"series": 4,
+			"name": "崔安彦的证言：邓达岭和Rose的关系",
+			"type": "证言",
+			"trigger": [
+				"301"
+			],
+			"content": "Rose这个贱人想钓邓达岭的金龟。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "403",
+			"series": 4,
+			"name": "叶文潇的证言：Rose的状态不对劲",
+			"type": "证言",
+			"trigger": [
+				"306"
+			],
+			"content": "Rose状态不对劲，演出未完成就下台，表演结束后就先走了。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "404",
+			"series": 4,
+			"name": "崔安彦的证言：提前来舞厅",
+			"type": "证言",
+			"trigger": [
+				"311"
+			],
+			"content": "崔安彦提前来了舞厅，目的是警告Rose这个没落小姐不要接近邓达岭。自己遇到白井霆只是碰巧。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "405",
+			"series": 4,
+			"name": "白井霆的证言：早来遇见崔安彦",
+			"type": "证言",
+			"trigger": [
+				"311"
+			],
+			"content": "自己来的很早，遇到了崔安彦。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "406",
+			"series": 4,
+			"name": "叶文潇的证言：Rose今天戴面纱",
+			"type": "证言",
+			"trigger": [
+				"312"
+			],
+			"content": "Rose今天戴了以前从来不戴的面纱。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "407",
+			"series": 4,
+			"name": "范敏敏的证言：与Rose是姐妹",
+			"type": "证言",
+			"trigger": [
+				"313"
+			],
+			"content": "范敏敏与Rose实际是姐妹关系。",
+			"ifAchivementTrigger": true
+		},
+		{
+			"id": "411",
+			"series": 4,
+			"name": "舞女乙的证言",
+			"type": "证言",
+			"trigger": [
+				"401",
+				"402",
+				"403",
+				"404",
+				"405",
+				"406",
+				"407"
+			],
+			"content": "就大概18：55左右，我们上台之前，萧定昂突然跑到后台来问我们范敏敏在不在，很奇怪欸有没有。不过我好像能看出来，萧定昂和范敏敏这俩人最近不一般，萧定昂看范敏敏的眼神有的时候不太对劲，有点……温柔？我猜是有情况！嘿嘿嘿……",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "412",
+			"series": 4,
+			"name": "邓达岭朋友的证言",
+			"type": "证言",
+			"trigger": [
+				"401",
+				"402",
+				"403",
+				"404",
+				"405",
+				"406",
+				"407"
+			],
+			"content": "她还说人家Rose下贱呢，自己不也差不多。哦我说的是崔安彦。听说她的家族最近生意状况不大好，想要找邓达岭帮忙，就一直缠着他。哦对了，她家好像是做药材生意的来着。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "413",
+			"series": 4,
+			"name": "服务生乙的证言",
+			"type": "证言",
+			"trigger": [
+				"401",
+				"402",
+				"403",
+				"404",
+				"405",
+				"406",
+				"407"
+			],
+			"content": "说起这俩人……我倒觉得有点奇怪，就最近的事，原先范敏敏一直对萧定昂挺好的，我们私底下还猜她是不是对萧定昂有意思。但最近突然忽冷忽热起来，某一天大献殷勤，第二天又反过来不理人家，真的挺奇怪的。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "414",
+			"series": 4,
+			"name": "舞女丙的证言",
+			"type": "证言",
+			"trigger": [
+				"401",
+				"402",
+				"403",
+				"404",
+				"405",
+				"406",
+				"407"
+			],
+			"content": "我总感觉邓达岭不大对劲，他好像并不像很多男人一样是为了Rose而来，反而对Rose有点爱答不理的感觉，不过每次邓达岭来了，叶文潇总会开心很长一段时间，我怀疑邓达岭来舞厅的真正目的是为了叶文潇。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "501",
+			"series": 5,
+			"name": "萧定昂的证言：与范敏敏的关系",
+			"type": "证言",
+			"trigger": [
+				"411"
+			],
+			"content": "自己与范敏敏是恋人，演出开始前二人一直在一起，除了中间吵了一架之后就没再见过对方。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "502",
+			"series": 5,
+			"name": "崔安彦的证言：希望与邓达岭成亲",
+			"type": "证言",
+			"trigger": [
+				"412"
+			],
+			"content": "自己才是邓达岭的真命天女（出于利益关系）。",
+			"ifAchivementTrigger": true
+		},
+		{
+			"id": "503",
+			"series": 5,
+			"name": "邓达岭的证言：感觉到崔安彦在接近",
+			"type": "证言",
+			"trigger": [
+				"412"
+			],
+			"content": "感觉到崔安彦在刻意接近自己，但是二人有缘无分。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "504",
+			"series": 5,
+			"name": "萧定昂的证言：范敏敏态度冷淡",
+			"type": "证言",
+			"trigger": [
+				"501",
+				"413"
+			],
+			"content": "范敏敏对萧定昂最近态度冷淡。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "505",
+			"series": 5,
+			"name": "范敏敏的证言：与萧定昂的恋情",
+			"type": "证言",
+			"trigger": [
+				"501"
+			],
+			"content": "自己与萧定昂确实有恋情。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "506",
+			"series": 5,
+			"name": "叶文潇的证言：知道邓达岭喜欢自己",
+			"type": "证言",
+			"trigger": [
+				"414"
+			],
+			"content": "知道邓达岭喜欢自己。",
+			"ifAchivementTrigger": true
+		},
+		{
+			"id": "511",
+			"series": 5,
+			"name": "服务生丙的证言",
+			"type": "证言",
+			"trigger": [
+				"501",
+				"502",
+				"503",
+				"504",
+				"505",
+				"506"
+			],
+			"content": "18：30的时候，在舞台右侧看到邓达岭和叶文潇在说悄悄话。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "512",
+			"series": 5,
+			"name": "服务生甲的证言：18:30见闻",
+			"type": "证言",
+			"trigger": [
+				"501",
+				"502",
+				"503",
+				"504",
+				"505",
+				"506"
+			],
+			"content": "我突然想起来，18：30在舞台左侧见到过崔安彦来着，当时她是跟哪个男的在一块来着……我只看到了个背影，穿的是一件西服。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "600",
+			"series": 6,
+			"name": "范敏敏的证言：萧定昂的真实身份",
+			"type": "关键证据",
+			"trigger": [
+				"501",
+				"504"
+			],
+			"content": "萧定昂的真实身份是舞厅经理的弟弟。",
+			"ifAchivementTrigger": true
+		},
+		{
+			"id": "601",
+			"series": 6,
+			"name": "范敏敏的证言：假扮Rose上台",
+			"type": "关键证据",
+			"trigger": [
+				"501",
+				"406"
+			],
+			"content": "自己假扮Rose上台。",
+			"ifAchivementTrigger": true
+		},
+		{
+			"id": "602",
+			"series": 6,
+			"name": "邓达岭的证言：与叶文潇的幽会",
+			"type": "证言",
+			"trigger": [
+				"511"
+			],
+			"content": "18:40到18:50之间自己在与叶文潇幽会，没有和崔安彦在一起。自己19:00演出开始时才到达二楼与崔安彦汇合。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "603",
+			"series": 6,
+			"name": "白井霆的证言：想去安慰Rose",
+			"type": "证言",
+			"trigger": [
+				"512"
+			],
+			"content": "18:30自己和崔安彦在一起，自己想安慰Rose就去准备室找她了。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "611",
+			"series": 6,
+			"name": "萧定昂的证言：19:05见闻",
+			"type": "证言",
+			"trigger": [
+				"601",
+				"602",
+				"603"
+			],
+			"content": "我看到范敏敏没在舞台上，于是19：05的时候就出去找她来着。虽然没找到她，但是在准备室门口碰到了白井霆。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "612",
+			"series": 6,
+			"name": "舞女丁的证言",
+			"type": "证言",
+			"trigger": [
+				"601",
+				"602",
+				"603"
+			],
+			"content": "诶？什么情况？准备室后门怎么被人锁上了？我18：30还从这出去来着？对了，当时我记得",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "621",
+			"series": 6,
+			"name": "萧定刚的证言",
+			"type": "证言",
+			"trigger": [
+				"600"
+			],
+			"content": "唉，不好意思，让你见笑了。其实我之前就隐约察觉到这小子在偷偷干些什么，但他胆子还真不小，竟然冒充我坑蒙拐骗，甚至今天为了假扮我把我迷晕了，看来得好好教训教训他了。不过他应该还不至于胆子大到去杀人，我相信你能给他一个清白，你再查查看。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "622",
+			"series": 6,
+			"name": "范敏敏的证言：准备室见闻",
+			"type": "证言",
+			"trigger": [
+				"600"
+			],
+			"content": "我和Rose吵架之后叶文潇安慰了我一会，18：35左右吧，她就出去了；看她出去了我也溜到准备室后门等萧定昂来着。等他的时候我从窗户里看见准备室里先后进来了两个人，先进来的进去没多久后面的人就像是跟着他/她一样进来了；先进来的那个人往里走了，在里面待了一会；后进来的那个人在桌子前面站了一会，好像又走到窗台边上来着，然后就出去了。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "701",
+			"series": 7,
+			"name": "白井霆的证言：19:05在准备室",
+			"type": "证言",
+			"trigger": [
+				"611"
+			],
+			"content": "19：05左右自己在准备室附近闲逛。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "702",
+			"series": 7,
+			"name": "叶文潇的证言：与邓达岭的幽会",
+			"type": "证言",
+			"trigger": [
+				"602"
+			],
+			"content": "与邓达岭约定幽会后自己在准备室等候，门也是自己锁的。后面幽会被Rose撞破，自己先行离开，出门时遇到白井霆。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "703",
+			"series": 7,
+			"name": "崔安彦的证言：和邓达岭一起上二楼",
+			"type": "证言",
+			"trigger": [
+				"602"
+			],
+			"content": "18:40在卫生间，出来之后和邓达岭一起上二楼。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "704",
+			"series": 7,
+			"name": "崔安彦的证言：让白井霆去安慰Rose",
+			"type": "证言",
+			"trigger": [
+				"603"
+			],
+			"content": "自己让白井霆去安慰Rose。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "705",
 			"series": 7,
 			"name": "白井霆的供认",
 			"type": "关键证据",
 			"trigger": [
-				611,
-				622
+				"611",
+				"622"
 			],
-			"content": "白井霆承认一时冲动掐住Rose脖子，之后被吓跑。",
+			"content": "Rose是白井霆掐的。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "711",
+			"series": 7,
+			"name": "现场勘察：夹竹桃花",
+			"type": "现场勘察",
+			"trigger": [
+				"701",
+				"702",
+				"703",
+				"704",
+				"705"
+			],
+			"content": "后院窗户底下有一株夹竹桃花，此窗户只能从准备室内部打开。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "712",
+			"series": 7,
+			"name": "现场勘察：毒药",
+			"type": "现场勘察",
+			"trigger": [
+				"701",
+				"702",
+				"703",
+				"704",
+				"705"
+			],
+			"content": "在一楼的女厕所里找到小半瓶毒药。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "713",
+			"series": 7,
+			"name": "现场勘察：花盆毒药成分",
+			"type": "现场勘察",
+			"trigger": [
+				"701",
+				"702",
+				"703",
+				"704",
+				"705"
+			],
+			"content": "窗台边的花盆中有少量毒药成分。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "714",
+			"series": 7,
+			"name": "特殊线索：毒药特性",
+			"type": "关键证据",
+			"trigger": [
+				"701",
+				"702",
+				"703",
+				"704",
+				"705"
+			],
+			"content": "该毒药易溶于水，致死症状类似窒息死亡。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "801",
+			"series": 8,
+			"name": "邓达岭的证言：目击Rose死亡",
+			"type": "关键证据",
+			"trigger": [
+				"702"
+			],
+			"content": "自己目击Rose喝水后毒发死亡。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": "802",
+			"series": 8,
+			"name": "白井霆的证言：行凶之后的行动",
+			"type": "证言",
+			"trigger": [
+				"705",
+				"702"
+			],
+			"content": "掐晕Rose后自己回去看，发现后门锁了，又在前门遇到叶文潇。Rose上台表演让自己很惊讶，19:05想回准备室看看又在门口遇到萧定昂，二人一起回到二楼。",
 			"ifAchivementTrigger": false
 		}
 	],
@@ -57,13 +773,31 @@
 			"id": 1,
 			"name": "姐友妹恭",
 			"description": "发现Rose与范敏敏是亲姐妹。",
-			"evidence": 407
+			"evidence": "407"
 		},
 		{
 			"id": 2,
 			"name": "爱情买卖",
 			"description": "发现崔安彦刻意接近邓达岭的原因",
-			"evidence": 502
+			"evidence": "502"
+		},
+		{
+			"id": 3,
+			"name": "推理也有城墙这个英雄？",
+			"description": "发现叶文潇与邓达岭的爱情故事",
+			"evidence": "506"
+		},
+		{
+			"id": 4,
+			"name": "眼前的黑不是黑",
+			"description": "发现萧定昂的真实身份",
+			"evidence": "600"
+		},
+		{
+			"id": 5,
+			"name": "你说的白是什么白",
+			"description": "发现范敏敏假扮Rose上台",
+			"evidence": "601"
 		}
 	]
 }
