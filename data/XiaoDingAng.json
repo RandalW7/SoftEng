@@ -16,7 +16,19 @@
 	},
 	"dialogues": [
 		{
-			"question": "Rose是个怎样的人？/你和Rose关系怎么样？",
+			"question": "Rose是个怎样的人？",
+			"responses": [
+				{
+					"require": [],
+					"reply": "啊？你说Rose？说实话我一点也不奇怪，毕竟就她平时那个尖酸刻薄的样子，这样的下场也是咎由自取。哈？头牌？我管他是什么牌，和我又有什么关系？",
+					"unlock": [
+						101
+					]
+				}
+			]
+		},
+		{
+			"question": "你和Rose关系怎么样？",
 			"responses": [
 				{
 					"require": [],
