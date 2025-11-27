@@ -1,57 +1,69 @@
 {
 	"evidences": [
-	  {
-		"id": 111,
-		"series": 1,
-		"name": "地上的陶瓷碎片",
-		"type": "现场勘察",
-		"trigger": [101, 102, 103, 104],
-		"content": "地上有几块陶瓷碎片，看上去像是一个水杯的碎片。",
-		"ifAchivementTrigger": false
-	  },
-	  {
-		"id": 113,
-		"series": 1,
-		"name": "尸体勘察",
-		"type": "现场勘察",
-		"trigger": [101, 102, 103, 104],
-		"content": "死者嘴唇青紫，口内有异味，颈部有掐痕。根据尸体体温，死亡时间不超过一个小时。",
-		"ifAchivementTrigger": false
-	  },
-	  {
-		"id": 303,
-		"series": 3,
-		"name": "关于杯子",
-		"type": "证言",
-		"trigger": [111],
-		"content": "叶文潇称碎掉的杯子是Rose的杯子，她每次上台前都会喝一杯蜂蜜水。",
-		"ifAchivementTrigger": false
-	  },
-	  {
-		"id": 705,
-		"series": 7,
-		"name": "白井霆的供认",
-		"type": "关键证据",
-		"trigger": [611, 622],
-		"content": "白井霆承认一时冲动掐住Rose脖子，之后被吓跑。",
-		"ifAchivementTrigger": false
-	  }
+		{
+			"id": 111,
+			"series": 1,
+			"name": "地上的陶瓷碎片",
+			"type": "现场勘察",
+			"trigger": [
+				101,
+				102,
+				103,
+				104
+			],
+			"content": "地上有几块陶瓷碎片，看上去像是一个水杯的碎片。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": 113,
+			"series": 1,
+			"name": "尸体勘察",
+			"type": "现场勘察",
+			"trigger": [
+				101,
+				102,
+				103,
+				104
+			],
+			"content": "死者嘴唇青紫，口内有异味，颈部有掐痕。根据尸体体温，死亡时间不超过一个小时。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": 303,
+			"series": 3,
+			"name": "关于杯子",
+			"type": "证言",
+			"trigger": [
+				111
+			],
+			"content": "叶文潇称碎掉的杯子是Rose的杯子，她每次上台前都会喝一杯蜂蜜水。",
+			"ifAchivementTrigger": false
+		},
+		{
+			"id": 705,
+			"series": 7,
+			"name": "白井霆的供认",
+			"type": "关键证据",
+			"trigger": [
+				611,
+				622
+			],
+			"content": "白井霆承认一时冲动掐住Rose脖子，之后被吓跑。",
+			"ifAchivementTrigger": false
+		}
 	],
-
 	"achievement": [
-	  {
-		"id": 1,
-		"name": "姐友妹恭",
-		"description": "发现Rose与范敏敏是亲姐妹。",
-		"evidence": 407		
-	  },
-	  {
-		"id": 2,
-		"name": "爱情买卖",
-		"description": "发现崔安彦刻意接近邓达岭的原因",
-		"evidence": 502
-	  }
+		{
+			"id": 1,
+			"name": "姐友妹恭",
+			"description": "发现Rose与范敏敏是亲姐妹。",
+			"evidence": 407
+		},
+		{
+			"id": 2,
+			"name": "爱情买卖",
+			"description": "发现崔安彦刻意接近邓达岭的原因",
+			"evidence": 502
+		}
 	]
-	
-  }
-  
+}
