@@ -12,7 +12,8 @@ def make_npc(name: str, dest: dict[str, NPC]) -> None:
         settings=prompts.settings,
         character=npc_json["character"],
     )
-    dest[name] = NPC(npc_promts)
+    dest[name] = NPC(npc_promts, npc_json["dialogues"])
+    dest[name].embed_questions()
 
 
 NPCs: dict[str, NPC] = {}
