@@ -18,12 +18,13 @@ class NPC:
         self.sys_prompt: str = _sys_prompt
         self.like: int = 0
         self.dialogues: list[dict] = _dialogues
-        self.embedded_questions: list[np.ndarray] = []
         self.is_hidden: bool = _is_hidden
 
     def embed_questions(self) -> None:
         questions = [dialogue["question"] for dialogue in self.dialogues]
-        embeddings: list[np.ndarray] = embedding_model.encode(questions)
+        embeddings: np.ndarray = embedding_model.encode(
+            questions, convert_to_numpy=True
+        )
         self.embedded_questions = embeddings
 
     # return the index of the dialogue that matches the question best.
@@ -39,7 +40,9 @@ class NPC:
         if len(available_mask) == 0:
             return None
 
-        current_question_embedding: np.ndarray = embedding_model.encode([question])
+        current_question_embedding: np.ndarray = embedding_model.encode(
+            question, convert_to_numpy=True
+        )
         # for those pass available mask, calculate the cosine similarity; otherwise, set the similarity to 0
         cos_sim = np.zeros(len(available_mask))
         for i, mask in enumerate(available_mask):
@@ -53,7 +56,7 @@ class NPC:
             else:
                 cos_sim[i] = 0
         logger.debug(f"Cosine similarity for {question}: {cos_sim}")
-        max_index: int = np.argmax(cos_sim)
+        max_index: int = int(np.argmax(cos_sim))
         if cos_sim[max_index] > THRESHOLD:
             return max_index
         else:
