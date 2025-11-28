@@ -6,6 +6,7 @@ from sentence_transformers import SentenceTransformer
 import numpy as np
 
 embedding_model = SentenceTransformer("BAAI/bge-base-zh-v1.5")
+THRESHOLD: float = 0.8
 
 
 class NPC:
@@ -23,7 +24,37 @@ class NPC:
         embeddings: list[np.ndarray] = embedding_model.encode(questions)
         self.embedded_questions = embeddings
 
-    # def match_builtin_response(self, question: str) -> str:
+    # return the index of the dialogue that matches the question best.
+    # if no dialogue matches the question, return None.
+    # the threshold for the cosine similarity is 0.8.
+    def match_builtin_response(
+        self, question: str, used_evidence: list[str]
+    ) -> int | None:
+        available_mask: list[bool] = [
+            set(used_evidence).issubset(set(dialogue["require"]))
+            for dialogue in self.dialogues
+        ]
+        if len(available_mask) == 0:
+            return None
+
+        current_question_embedding: np.ndarray = embedding_model.encode([question])
+        # for those pass available mask, calculate the cosine similarity; otherwise, set the similarity to 0
+        cos_sim = np.zeros(len(available_mask))
+        for i, mask in enumerate(available_mask):
+            if mask:
+                cos_sim[i] = np.dot(
+                    current_question_embedding, self.embedded_questions[i]
+                ) / (
+                    np.linalg.norm(current_question_embedding)
+                    * np.linalg.norm(self.embedded_questions[i])
+                )
+            else:
+                cos_sim[i] = 0
+        max_index: int = np.argmax(cos_sim)
+        if cos_sim[max_index] > THRESHOLD:
+            return max_index
+        else:
+            return None
 
     def chat(self, content: str) -> str:
         llm_response: str = chat_with_LLM(self.sys_prompt, content)
