@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request, Response
 from app.services.NPC import NPCs
+from app.services import GameManager
 import logging
 
 api_bp = Blueprint("api", __name__, url_prefix="/api")
@@ -10,17 +11,19 @@ logger = logging.getLogger(__name__)
 def forward_chat():
     data: dict = request.get_json()
     npc_name: str = data["npc"]
+    npc = NPCs[npc_name]
     evidences: list[str] = data["evidences"]
     question: str = data["chat"]
-    matched_response: int | None = NPCs[npc_name].match_builtin_response(
-        question, evidences
-    )
+    matched_response: int | None = npc.match_builtin_response(question, evidences)
     if matched_response is not None:
         logger.info(
             f"Matched response {matched_response} for {npc_name} with {evidences}"
         )
-        response = NPCs[npc_name].dialogues[matched_response]["response"]["reply"]
-        # user add evidence NPCs[npc_name].dialogues[matched_response]["responses"]["unlock"]
+        response = npc.dialogues[matched_response]["response"]["reply"]
+        # user add evidence npc.dialogues[matched_response]["response"]["unlock"]
+        GameManager.user.save(
+            new_evidence=npc.dialogues[matched_response]["response"]["unlock"]
+        )
         return jsonify({"response": response})
 
     logger.info(f"No matched response for {npc_name} with {evidences}")
@@ -28,7 +31,7 @@ def forward_chat():
     response = None
     for i in range(max_try):
         try:
-            response = jsonify({"response": NPCs[npc_name].chat(question)})
+            response = jsonify({"response": npc.chat(question)})
         except Exception:
             logger.warning(f"Parsing api response error. Retrying {i+1}/{max_try}...")
         if response is not None:

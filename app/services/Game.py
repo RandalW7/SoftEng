@@ -6,7 +6,7 @@ from .Scene import Scene
 
 class Manager:
     def __init__(self):
-        self.User = User()  # 用 evidence.json 初始化
+        self.user = User()  # 用 evidence.json 初始化
         self.npclist = []  # 用 FanMinMiN.json等初始化
         self.guardian = Guardian()
         self.stage = Stage()
