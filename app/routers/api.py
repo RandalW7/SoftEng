@@ -29,11 +29,14 @@ def forward_chat():
     logger.info(f"No matched response for {npc_name} with {evidences}")
     max_try = 3
     response = None
+    # response = jsonify({"response": npc.chat(question)})
     for i in range(max_try):
         try:
             response = jsonify({"response": npc.chat(question)})
-        except Exception:
-            logger.warning(f"Parsing api response error. Retrying {i+1}/{max_try}...")
+        except Exception as e:
+            logger.warning(
+                f"Parsing api response error: {e}. Retrying {i+1}/{max_try}..."
+            )
         if response is not None:
             break
     return response or Response()

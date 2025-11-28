@@ -1,3 +1,3 @@
-from Game import GameManager
+from .Game import GameManager
 
 __all__ = ["GameManager"]

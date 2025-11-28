@@ -4,7 +4,7 @@ import logging
 from dotenv import load_dotenv
 
 logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger()
+logger = logging.getLogger(__name__)
 load_dotenv()
 
 endpoint: str = os.getenv("ENDPOINT", default="https://madmodel.cs.tsinghua.edu.cn/v1")
@@ -36,5 +36,4 @@ def chat_with_LLM(system_prompt: str, chat: str) -> str:
     left = response.find("{")
     right = response.rfind("}")
     response = response[left : right + 1]
-    # logging.info(response)
     return response
