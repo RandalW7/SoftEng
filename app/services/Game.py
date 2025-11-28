@@ -3,15 +3,16 @@ from .Guardian import Guardian
 from .Stage import Stage
 from .Scene import Scene
 
+
 class Manager:
     def __init__(self):
-        self.User = User() # 用 evidence.json 初始化
-        self.npclist = [] # 用 FanMinMiN.json等初始化
+        self.User = User()  # 用 evidence.json 初始化
+        self.npclist = []  # 用 FanMinMiN.json等初始化
         self.guardian = Guardian()
-        self.stage = Stage() 
-        self.scene = Scene() # 用 scene.json 初始化
-    
-    def chat(self, npc_name:str, question:str) -> str:
+        self.stage = Stage()
+        self.scene = Scene()  # 用 scene.json 初始化
+
+    def chat(self, npc_name: str, question: str) -> str:
         pass
 
     def save_asking(self, question: str, answer: str, evidence: list[int]) -> bool:
@@ -32,4 +33,5 @@ class Manager:
     def replay(self) -> list[dict]:
         pass
 
-    
+
+GameManager = Manager()
