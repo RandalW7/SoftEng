@@ -13,12 +13,13 @@ class User:
         return [e for e in need_evidence if e not in self.has_evidence]
 
 
-    def save(self, action_id: int, **kwargs) -> bool:
+    def save(self, **kwargs) -> bool:
         '''记录玩家的一次行为。kwargs 可包含：
-            - new_evidence: list[int]
+            - new_evidence: list[str]
             - npc: str
             - text: str
             - scene: str'''
+        action_id = len(self.action_log)
         entry = {"action_id": action_id, **kwargs}
         self.action_log.append(entry)
         
