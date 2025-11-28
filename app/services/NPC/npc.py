@@ -31,7 +31,7 @@ class NPC:
         self, question: str, used_evidence: list[str]
     ) -> int | None:
         available_mask: list[bool] = [
-            set(used_evidence).issubset(set(dialogue["require"]))
+            set(used_evidence).issubset(set(dialogue["response"]["require"]))
             for dialogue in self.dialogues
         ]
         if len(available_mask) == 0:

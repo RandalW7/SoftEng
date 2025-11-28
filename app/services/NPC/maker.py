@@ -2,7 +2,15 @@ from . import prompts
 import json
 from .npc import NPC
 
-npc_names = ["FanMinMin"]
+npc_names = [
+    "FanMinMin",
+    "DengDaLing",
+    "CuiAnYan",
+    "BaiJingTing",
+    "XiaoDingAng",
+    "XiaoDingGang",
+    "YeWenXiao",
+]
 
 
 def make_npc(name: str, dest: dict[str, NPC]) -> None:
@@ -23,5 +31,7 @@ for name in npc_names:
     make_npc(name, NPCs)
 
 NPCs["catgirl"] = NPC(
-    prompts.base_prompt.format(settings="你是玩家的猫娘", character="你是一个猫娘")
+    prompts.base_prompt.format(settings="你是玩家的猫娘", character="你是一个猫娘"),
+    [],
+    False,
 )

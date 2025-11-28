@@ -29,5 +29,5 @@ flask run --debug
 
 ## API
 - POST /api/chat
-  - body: {'chat': 'chat content'}
+  - body: {'chat': 'chat content', 'npc': npc_name, 'evidences': [evidences]}
   - response: {'response': 'chat response'}
