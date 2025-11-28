@@ -16,10 +16,14 @@ def forward_chat():
         question, evidences
     )
     if matched_response is not None:
+        logger.info(
+            f"Matched response {matched_response} for {npc_name} with {evidences}"
+        )
         response = NPCs[npc_name].dialogues[matched_response]["response"]["reply"]
         # user add evidence NPCs[npc_name].dialogues[matched_response]["responses"]["unlock"]
         return jsonify({"response": response})
 
+    logger.info(f"No matched response for {npc_name} with {evidences}")
     max_try = 3
     response = None
     for i in range(max_try):

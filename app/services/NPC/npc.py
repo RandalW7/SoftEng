@@ -1,12 +1,14 @@
 from .LLM import chat_with_LLM
 import json
-from . import prompts
-
+import logging
 from sentence_transformers import SentenceTransformer
 import numpy as np
 
 embedding_model = SentenceTransformer("BAAI/bge-base-zh-v1.5")
 THRESHOLD: float = 0.8
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 
 class NPC:
@@ -50,6 +52,7 @@ class NPC:
                 )
             else:
                 cos_sim[i] = 0
+        logger.debug(f"Cosine similarity for {question}: {cos_sim}")
         max_index: int = np.argmax(cos_sim)
         if cos_sim[max_index] > THRESHOLD:
             return max_index
