@@ -9,11 +9,14 @@ embedding_model = SentenceTransformer("BAAI/bge-base-zh-v1.5")
 
 
 class NPC:
-    def __init__(self, _sys_prompt: str, _dialogues: list[dict]) -> None:
+    def __init__(
+        self, _sys_prompt: str, _dialogues: list[dict], _is_hidden: bool = False
+    ) -> None:
         self.sys_prompt: str = _sys_prompt
         self.like: int = 0
         self.dialogues: list[dict] = _dialogues
         self.embedded_questions: list[np.ndarray] = []
+        self.is_hidden: bool = _is_hidden
 
     def embed_questions(self) -> None:
         questions = [dialogue["question"] for dialogue in self.dialogues]
