@@ -2,6 +2,13 @@ from flask import Flask
 from .extensions import db, migrate
 from .routers import main_bp, api_bp
 from dotenv import load_dotenv
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    datefmt="%H:%M:%S",
+)
 
 load_dotenv()
 app = Flask(__name__)
