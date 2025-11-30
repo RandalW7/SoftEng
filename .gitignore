@@ -2,3 +2,6 @@ app/__pycache__/
 __pycache__/
 migrations/
 .env
+data/剧本.docx
+data/线索条.docx
+data/推理文档.md
