@@ -33,18 +33,26 @@ class NPC:
     ) -> int | None:
         """Return the index of the dialogue that matches the question best.
         If no dialogue matches the question, return None.
-        The threshold for the cosine similarity is 0.8."""
+        The threshold for the cosine similarity is 0.8.
+
+        Priority rules:
+        1. Filter out dialogues whose require is not satisfied by used_evidence
+        2. Among remaining dialogues, find those with similarity above threshold
+        3. If multiple dialogues match the same question, prefer the one with more require (more specific)
+        """
+        # Filter: require must be subset of used_evidence
         available_mask: list[bool] = [
-            set(used_evidence).issubset(set(dialogue["response"]["require"]))
+            set(dialogue["response"]["require"]).issubset(set(used_evidence))
             for dialogue in self.dialogues
         ]
-        if len(available_mask) == 0:
+        if not any(available_mask):
             return None
 
         current_question_embedding: np.ndarray = embedding_model.encode(
             question, convert_to_numpy=True
         )
-        # for those pass available mask, calculate the cosine similarity; otherwise, set the similarity to 0
+
+        # Calculate cosine similarity for available dialogues
         cos_sim = np.zeros(len(available_mask))
         for i, mask in enumerate(available_mask):
             if mask:
@@ -56,12 +64,26 @@ class NPC:
                 )
             else:
                 cos_sim[i] = 0
+
         logger.debug(f"Cosine similarity for {question}: {cos_sim}")
-        max_index: int = int(np.argmax(cos_sim))
-        if cos_sim[max_index] > THRESHOLD:
-            return max_index
-        else:
+
+        # Find all dialogues above threshold
+        candidates: list[tuple[int, float, int]] = (
+            []
+        )  # (index, similarity, require_count)
+        for i, sim in enumerate(cos_sim):
+            if sim > THRESHOLD:
+                require_count = len(self.dialogues[i]["response"]["require"])
+                candidates.append((i, sim, require_count))
+
+        if not candidates:
             return None
+
+        # Sort by: similarity (desc), then require_count (desc)
+        # Among dialogues with similar questions (high similarity), prefer more specific ones (more require)
+        candidates.sort(key=lambda x: (x[1], x[2]), reverse=True)
+
+        return candidates[0][0]
 
     def chat(self, content: str) -> str:
         """Call LLM API to chat"""
