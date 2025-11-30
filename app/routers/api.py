@@ -9,6 +9,9 @@ logger = logging.getLogger(__name__)
 
 @api_bp.route("/chat", methods=["POST"])
 def forward_chat():
+    """Forward the chat request to NPC.
+    If the chat hits a builtin dialogue, use the corresponding reply to response.
+    Otherwise, call the LLM API to response"""
     data: dict = request.get_json()
     npc_name: str = data["npc"]
     npc = NPCs[npc_name]

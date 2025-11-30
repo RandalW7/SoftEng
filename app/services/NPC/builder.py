@@ -18,6 +18,7 @@ npc_names = [
 
 
 def build_npc(name: str, dest: dict[str, NPC]) -> None:
+    """Read NPC data from json, and build a new NPC to destination dict"""
     with open(f"./data/{name}.json", "r") as npc_data:
         npc_json: dict = json.loads(npc_data.read())
     npc_promts = prompts.base_prompt.format(

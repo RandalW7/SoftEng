@@ -21,18 +21,19 @@ class NPC:
         self.is_hidden: bool = _is_hidden
 
     def embed_questions(self) -> None:
+        """Embed builtin dialogue questions"""
         questions = [dialogue["question"] for dialogue in self.dialogues]
         embeddings: np.ndarray = embedding_model.encode(
             questions, convert_to_numpy=True
         )
         self.embedded_questions = embeddings
 
-    # return the index of the dialogue that matches the question best.
-    # if no dialogue matches the question, return None.
-    # the threshold for the cosine similarity is 0.8.
     def match_builtin_response(
         self, question: str, used_evidence: list[str]
     ) -> int | None:
+        """Return the index of the dialogue that matches the question best.
+        If no dialogue matches the question, return None.
+        The threshold for the cosine similarity is 0.8."""
         available_mask: list[bool] = [
             set(used_evidence).issubset(set(dialogue["response"]["require"]))
             for dialogue in self.dialogues
@@ -63,6 +64,7 @@ class NPC:
             return None
 
     def chat(self, content: str) -> str:
+        """Call LLM API to chat"""
         llm_response: str = chat_with_LLM(self.sys_prompt, content)
         response_body: dict[str, str] = json.loads(llm_response)
         return response_body.get("reply") or (_ for _ in ()).throw(
