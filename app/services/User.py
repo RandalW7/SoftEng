@@ -2,7 +2,7 @@ from typing import List, Dict, Any
 
 class User:
     def __init__(self, username) -> None:
-        self.username: str = username
+        self.username: str = username       # 可删
         self.unlocked_achievements: List[int] = []
         self.has_evidence: List[int] = []
         self.action_log: List[Dict[str, Any]] = []        # 玩家操作记录
@@ -15,10 +15,12 @@ class User:
 
     def save(self, **kwargs) -> bool:
         '''记录玩家的一次行为。kwargs 可包含：
-            - new_evidence: list[str]
-            - npc: str
-            - text: str
-            - scene: str'''
+            - new_evidence / new_achievement: list[str]    也可以用 int，一次应该不会触发多条
+            - show_evidence: list[str]      玩家在本次对话中出示的线索
+            - npc: str                      本次与玩家对话的 npc
+            - text_ques: str                问
+            - text_answ: str                答
+        '''
         action_id = len(self.action_log)
         entry = {"action_id": action_id, **kwargs}
         self.action_log.append(entry)
