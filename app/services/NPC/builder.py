@@ -26,9 +26,9 @@ def build_npc(name: str, dest: dict[str, NPC]) -> None:
         character=npc_json["character"],
     )
     dest[name] = NPC(
-        npc_promts, npc_json["dialogues"], npc_json["character"]["ifHidden"]
+        name, npc_promts, npc_json["dialogues"], npc_json["character"]["ifHidden"]
     )
-    dest[name].embed_questions()
+    dest[name]._embed_questions()
 
 
 NPCs: dict[str, NPC] = {}
@@ -36,6 +36,7 @@ for name in npc_names:
     build_npc(name, NPCs)
 
 NPCs["catgirl"] = NPC(
+    "catgirl",
     prompts.base_prompt.format(settings="你是玩家的猫娘", character="你是一个猫娘"),
     [],
     False,
