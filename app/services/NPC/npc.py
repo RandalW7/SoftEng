@@ -4,7 +4,7 @@ import logging
 from sentence_transformers import SentenceTransformer
 import numpy as np
 
-embedding_model = SentenceTransformer("BAAI/bge-base-zh-v1.5")
+embedding_model = SentenceTransformer("Qwen/Qwen3-Embedding-8B")
 THRESHOLD: float = 0.825
 
 logging.basicConfig(level=logging.INFO)
