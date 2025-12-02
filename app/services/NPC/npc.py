@@ -140,3 +140,6 @@ class NPC:
             response = "API调用失败，请检查网络。"
             logger.error(f"API call failed after {max_try} tries!")
         return [], response
+
+    def reveal(self) -> None:
+        self.is_hidden = False
