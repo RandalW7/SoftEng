@@ -1,6 +1,5 @@
 from .User import User
 from .Guardian import Guardian
-from .Stage import Stage
 from .Scene import Scene
 from .NPC import NPCs
 from typing import List, Dict, Any
@@ -98,7 +97,6 @@ class Manager:
         self.user = User(user_name)  # 用 evidence.json 初始化
         self.npclist = NPCs  # 用 FanMinMiN.json等初始化
         self.guardian = Guardian()
-        self.stage_ctl = Stage()
         self.scene_ctl = Scene()  # 用 scene.json 初始化
 
     def chat(self, npc_name: str, question: str, use_evidences: List[str]) -> Dict[str, Any]:

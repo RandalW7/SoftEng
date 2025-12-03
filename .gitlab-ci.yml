@@ -1,0 +1,38 @@
+image: python:3.11-slim
+
+stages:
+  - test
+  # 如需真正部署到服务器，可再加: deploy 阶段
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  # 这里不直接写 API_KEY，建议在 GitLab CI/CD Settings 里配置
+  # API_KEY: "$OPENAI_API_KEY_FROM_GITLAB"  # 示例，占位
+
+cache:
+  paths:
+    - .cache/pip
+
+before_script:
+  - python --version
+  - pip install --upgrade pip
+  - pip install -r requirements.txt
+
+smoke_test:
+  stage: test
+  script:
+    # 运行你刚才写的 Flask 冒烟测试
+    - python smoke_test.py
+  only:
+    - branches
+    - merge_requests
+
+# 如需部署，可以根据自己的服务器/方式添加，例如（占位示例）：
+#
+#deploy_production:
+#  stage: deploy
+#  image: alpine:latest
+#  script:
+#    - echo "Deploy step here (ssh / docker / k8s 等)"
+#  only:
+#    - main
