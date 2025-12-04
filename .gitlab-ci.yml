@@ -12,14 +12,19 @@ variables:
 cache:
   paths:
     - .cache/pip
+    # 建议也缓存 huggingface 的模型，避免每次都重新下载
+    - .cache/huggingface
 
 before_script:
+  # 设定 Hugging Face 缓存目录
   - export HUGGINGFACE_HUB_CACHE="$CI_PROJECT_DIR/.cache/huggingface"
   - export HF_HOME="$CI_PROJECT_DIR/.cache/huggingface"
-  - export HUGGINGFACE_HUB_ENDPOINT="https://huggingface.tuna.tsinghua.edu.cn"
+  
+  - export HF_ENDPOINT="https://hf-mirror.com"
+  
   - python --version
   - pip install --upgrade pip
-  - pip install -r requirements.txt
+  - pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 smoke_test:
   stage: test
