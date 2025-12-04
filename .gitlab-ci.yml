@@ -14,6 +14,9 @@ cache:
     - .cache/pip
 
 before_script:
+  - export HUGGINGFACE_HUB_CACHE="$CI_PROJECT_DIR/.cache/huggingface"
+  - export HF_HOME="$CI_PROJECT_DIR/.cache/huggingface"
+  - export HUGGINGFACE_HUB_ENDPOINT="https://huggingface.tuna.tsinghua.edu.cn"
   - python --version
   - pip install --upgrade pip
   - pip install -r requirements.txt
