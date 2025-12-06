@@ -8,7 +8,7 @@ class User:
         self.has_evidence_others: List[str] = []        # 非证言类线索
         self.action_log: List[Dict[str, Any]] = []        # 玩家操作记录
 
-    def check(self, need_evidence: list[int]) -> list[int]:
+    def check(self, need_evidence: list[str]) -> list[str]:
         """返回缺失的证据编号"""
         return [e for e in need_evidence 
                 if e not in self.has_evidence_testimony 
