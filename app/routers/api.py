@@ -6,48 +6,46 @@ from app.services import GameManager
 import logging
 
 api_bp = Blueprint("api", __name__, url_prefix="/api")
+evidence_bp = Blueprint("evidence", __name__, url_prefix="/api/evidence")
 logger = logging.getLogger(__name__)
 
 
-@api_bp.route("/chat", methods=["POST"])
-def forward_chat():
-    """Forward the chat request to NPC.
-    If the chat hits a builtin dialogue, use the corresponding reply to response.
-    Otherwise, call the LLM API to response"""
-    data: dict = request.get_json()
-    npc_name: str = data["npc"]
-    npc = NPCs[npc_name]
-    evidences: list[str] = data["evidences"]
-    question: str = data["chat"]
-    matched_response: int | None = npc._match_builtin_response(question, evidences)
-    if matched_response is not None:
-        logger.info(
-            f"Matched response {matched_response} for {npc_name} with {evidences}"
-        )
-        response = npc._dialogues[matched_response]["response"]["reply"]
-        # user add evidence npc.dialogues[matched_response]["response"]["unlock"]
-        GameManager.user.save(
-            new_evidence=npc._dialogues[matched_response]["response"]["unlock"]
-        )
-        return jsonify({"response": response})
+# @api_bp.route("/chat", methods=["POST"])
+# def forward_chat():
+#     """Forward the chat request to NPC.
+#     If the chat hits a builtin dialogue, use the corresponding reply to response.
+#     Otherwise, call the LLM API to response"""
+#     data: dict = request.get_json()
+#     npc_name: str = data["npc"]
+#     npc = NPCs[npc_name]
+#     evidences: list[str] = data["evidences"]
+#     question: str = data["chat"]
+#     matched_response: int | None = npc._match_builtin_response(question, evidences)
+#     if matched_response is not None:
+#         logger.info(
+#             f"Matched response {matched_response} for {npc_name} with {evidences}"
+#         )
+#         response = npc._dialogues[matched_response]["response"]["reply"]
+#         # user add evidence npc.dialogues[matched_response]["response"]["unlock"]
+#         GameManager.user.save(
+#             new_evidence=npc._dialogues[matched_response]["response"]["unlock"]
+#         )
+#         return jsonify({"response": response})
 
-    logger.info(f"No matched response for {npc_name} with {evidences}")
-    max_try = 3
-    response = None
-    # response = jsonify({"response": npc.chat(question)})
-    for i in range(max_try):
-        try:
-            response = jsonify({"response": npc._call_api(question)})
-        except Exception as e:
-            logger.warning(
-                f"Parsing api response error: {e}. Retrying {i+1}/{max_try}..."
-            )
-        if response is not None:
-            break
-    return response or Response()
-
-
-evidence_bp = Blueprint("evidence", __name__, url_prefix="/api/evidence")
+#     logger.info(f"No matched response for {npc_name} with {evidences}")
+#     max_try = 3
+#     response = None
+#     # response = jsonify({"response": npc.chat(question)})
+#     for i in range(max_try):
+#         try:
+#             response = jsonify({"response": npc._call_api(question)})
+#         except Exception as e:
+#             logger.warning(
+#                 f"Parsing api response error: {e}. Retrying {i+1}/{max_try}..."
+#             )
+#         if response is not None:
+#             break
+#     return response or Response()
 
 
 @evidence_bp.route("/testimony", methods=["GET"])
