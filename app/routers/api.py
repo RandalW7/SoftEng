@@ -43,3 +43,17 @@ def forward_chat():
         if response is not None:
             break
     return response or Response()
+
+
+evidence_bp = Blueprint("evidence", __name__, url_prefix="/api/evidence")
+
+@evidence_bp.route("/testimony", methods=["GET"])
+def get_testimony():
+    page = int(request.args.get("page", 1))
+    size = int(request.args.get("page_size", 10))
+    data = GameManager.user.get_testimony_page(page, size)
+    return jsonify(data)
+
+@evidence_bp.route("/others", methods=["GET"])
+def get_others():
+    return jsonify(GameManager.user.get_other_evidences())
