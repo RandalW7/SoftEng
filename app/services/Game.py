@@ -1,7 +1,7 @@
 from .User import User
 from .Guardian import Guardian
 from .Scene import Scene
-from .NPC import NPCs
+from .NPC import NPCs, judge_answer
 from typing import List, Dict, Any
 from pathlib import Path
 
@@ -99,7 +99,6 @@ class Manager:
         self.npclist = NPCs  # 用 FanMinMiN.json等初始化
         self.guardian = Guardian()
         self.scene_ctl = Scene()  # 用 scene.json 初始化
-        self.hidden_npcs = {"萧定刚"}
 
         with open(Path("./data/evidences.json"), "r", encoding="utf-8") as f:
             data = json.load(f)
@@ -109,22 +108,21 @@ class Manager:
         }
 
     def chat(self, npc_name: str, question: str, use_evidences: List[str]) -> Dict[str, Any]:
-        """使用指定证据与指定的NPC对话，返回NPC的回答，按需更新已有线索。
+        """使用指定证据与指定的NPC对话，返回NPC的回答，按需更新已有线索。若所得线索触发“系列线索”或解锁npc，则一并更新。
             会验证玩家是否拥有使用的证据；
-            //会调用Guardian验证输入合法性。
-            - use_evidences: 使用的证据ID列表，int类型
+            - use_evidences: 使用的证据ID列表 (List[str])
         """
         # Validate: NPC name & availability, evidence availability, //question legality
         if npc_name not in self.npclist:
             return {'response': "NPC不存在", 'evidence': []}
-        if npc_name in self.hidden_npcs:
+        npc = self.npclist[npc_name]
+
+        if npc.is_hidden:
             return {'response': "NPC未解锁", 'evidence': []}
         if not set(use_evidences).issubset(self.all_other_evidences):
             return {'response': "所选证言证据不存在或者非证言", 'evidence': []}
         if not self.user.check(use_evidences):
             return {'response': "所选证据未获得", 'evidence': []}        
-        
-        npc = self.npclist[npc_name]
 
         new_evidences, response = npc.chat(use_evidences + self.user.has_evidence_testimony, question)
 
@@ -138,10 +136,23 @@ class Manager:
                        text_answ=response)
         
         if("600" in new_evidences):
-            self.hidden_npcs.remove("萧定刚")
+            self.npclist["萧定刚"].reveal()
 
+        self.user.check_and_unlock(self.user)
+            
         return {'response': response, 'evidence': new_evidences}
     
+    def end_game(self, murderer: str, motivation: str, method: str) -> bool:
+        correct = judge_answer(murderer=murderer, motivation=motivation, method=method)
+
+        #TODO: Save replay to given file path
+
+        if(correct[0] and correct[1] and correct[2]):
+            return True
+        else: 
+            return False
+
+
 
     def save_asking(self, question: str, answer: str, evidence: list[int]) -> bool:
         pass
