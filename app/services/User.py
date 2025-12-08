@@ -6,9 +6,10 @@ class User:
         self.username: str = username       # 可删
         self.has_evidence_testimony: List[str] = []     # 证言类线索
         self.has_evidence_others: List[str] = []        # 非证言类线索
+        self.all_evidence: Dict[str, Dict] = {}            # 所有线索，不区分证言 or 非证言
         self.action_log: List[Dict[str, Any]] = []        # 玩家操作记录
 
-    def check(self, need_evidence: list[str]) -> list[str]:
+    def check(self, need_evidence: List[str]) -> List[str]:
         """返回缺失的证据编号"""
         return [e for e in need_evidence 
                 if e not in self.has_evidence_testimony 
@@ -42,7 +43,7 @@ class User:
         return self.action_log
 
     def count_achievements(self) -> int:
-        '''统计证言类线索中包含成就的数量'''
+        '''统计证言类线索中包含成就的数量 (用于结束时判分)'''
         result = 0
         with open("achievements.json", "r", encoding="utf-8") as f:
             achievements = json.load(f)["achievements"]
@@ -52,4 +53,76 @@ class User:
             if ev in self.has_evidence_testimony:
                 result += 1
         return result
-    
+
+    def get_all_evidence(self) -> None:
+        '''读取 evidences.json 到 all_evidence 中'''
+        with open("evidences.json", "r", encoding="utf-8") as f:
+            data = json.load(f)["evidences"]
+        self.all_evidence = data.get
+
+    def check_and_unlock(self, user):
+        '''根据 trigger 自动解锁新线索。'''
+
+        unlocked = []  # 本次自动解锁的线索ID
+
+        owned = set(self.has_evidence_testimony + self.has_evidence_others)
+
+        changed = True
+        while changed:  # 处理链式触发
+            changed = False
+            for evid_id, info in self.all_evidence.items():
+                if evid_id in owned:
+                    continue   # 已经拥有
+
+                trigger_list = info.get("trigger", [])
+
+                # 判断触发条件
+                if all(req in owned for req in trigger_list):
+                    # 触发成功，自动解锁
+                    if info["type"] == "证言":
+                        self.has_evidence_testimony.append(evid_id)
+                    else:
+                        self.has_evidence_others.append(evid_id)
+
+                    owned.add(evid_id)
+                    unlocked.append(evid_id)
+                    changed = True   # 可能连续触发
+
+        return unlocked
+
+    def get_testimony_page(self, page: int = 1, page_size: int = 10):
+        '''证言类线索分页返回'''
+        total = len(self.has_evidence_testimony)
+        start = (page - 1) * page_size
+        end = start + page_size
+
+        items = self.has_evidence_testimony[start:end]
+
+        return {
+            "page": page,
+            "page_size": page_size,
+            "total": total,
+            "total_pages": (total + page_size - 1) // page_size,
+            "items": [
+                {
+                    "id": evid_id,
+                    "name": self.all_evidence[evid_id]["name"],
+                    "type": self.all_evidence[evid_id]["type"]
+                }
+                for evid_id in items
+            ]
+        }
+
+    def get_other_evidences(self):
+        '''返回所有非证言类线索（无需分页） 这里只返回前端需要用到的信息'''
+        return [
+            {
+                "id": evid_id,
+                "series": self.all_evidence[evid_id]["series"],
+                "name": self.all_evidence[evid_id]["name"],
+                "type": self.all_evidence[evid_id]["type"],
+                "content": self.all_evidence[evid_id]["content"],
+            }
+            for evid_id in self.has_evidence_others
+        ]
+

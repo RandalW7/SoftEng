@@ -1,6 +1,8 @@
 from flask import Blueprint, jsonify, request, Response
 from app.services.NPC import NPCs
 from app.services import GameManager
+
+# from app.services.NPC import judge_answer
 import logging
 
 api_bp = Blueprint("api", __name__, url_prefix="/api")
@@ -43,3 +45,26 @@ def forward_chat():
         if response is not None:
             break
     return response or Response()
+
+
+evidence_bp = Blueprint("evidence", __name__, url_prefix="/api/evidence")
+
+
+@evidence_bp.route("/testimony", methods=["GET"])
+def get_testimony():
+    page = int(request.args.get("page", 1))
+    size = int(request.args.get("page_size", 10))
+    data = GameManager.user.get_testimony_page(page, size)
+    return jsonify(data)
+
+
+@evidence_bp.route("/others", methods=["GET"])
+def get_others():
+    return jsonify(GameManager.user.get_other_evidences())
+
+
+# For testing only
+# @api_bp.route("/answer", methods=["POST"])
+# def forward_answer():
+#     data: dict = request.get_json()
+#     return jsonify({"response": judge_answer(**data)})
