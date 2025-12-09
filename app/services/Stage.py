@@ -8,7 +8,19 @@ class Stage:
 		self.stage: int = 0
 		
 	def update_stage(self) -> int:
-		pass
+		judge_stage = self.stage + 1
+		owned = set(
+			self.user.has_evidence_testimony +
+            self.user.has_evidence_others)
+		
+		for evid_id, info in self.user.all_evidence.items():
+			group = evid_id[0]		# 第一位 = 组号
+			# typ = evid_id[1]		# 第二位 = 0（普通） 1（奖励）  除第六组需单独判断外
+			if group == str(judge_stage) and evid_id not in owned:
+				return self.stage
+		
+		self.stage += 1
+		return self.stage	
 
 	def update_npc_question_marks(self, user: User, npc: NPC) -> None:
 		"""
@@ -27,12 +39,10 @@ class Stage:
 			"YeWenXiao": ["103", "205", "303", "306", "403", "406", "506", "702"]
 		}
 
-		for npc_name, npc in self.npcs.items():
-			# 假设 NPC 中有 npc.testimony_ids = ["101", "102"] 之类
-			need = getattr(npc, "testimony_ids", [])
-
-			if all(evid in owned for evid in need):
+		for npc_name, clues in inform.items():
+			if npc_name == npc.name:
+				for each_clue in clues:
+					if each_clue not in owned:
+						npc.question_mark = True
+						return
 				npc.question_mark = False
-			else:
-				npc.question_mark = True
-				

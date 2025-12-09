@@ -60,7 +60,9 @@ def get_testimony():
 
 @evidence_bp.route("/others", methods=["GET"])
 def get_others():
-    return jsonify(GameManager.user.get_other_evidences())
+    return jsonify({
+        "evidences": GameManager.user.get_other_evidences()
+    })
 
 
 # For testing only
