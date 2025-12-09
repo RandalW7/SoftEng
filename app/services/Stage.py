@@ -12,12 +12,34 @@ class Stage:
 		owned = set(
 			self.user.has_evidence_testimony +
             self.user.has_evidence_others)
-		
+
+		if judge_stage == 6:
+			if {"601", "602", "603"}.issubset(owned):
+				if "611" not in owned:
+					self.user.has_evidence_testimony.append("611")
+				if "612" not in owned:
+					self.user.has_evidence_testimony.append("612")
+			
+			if "600" in owned and "621" not in owned:
+				self.user.has_evidence_testimony.append("621")
+			
+			owned = set(self.user.has_evidence_testimony + self.user.has_evidence_others)
+			if {"611", "612", "621"}.issubset(owned):
+				self.stage += 1
+			return self.stage
+
 		for evid_id, info in self.user.all_evidence.items():
 			group = evid_id[0]		# 第一位 = 组号
-			# typ = evid_id[1]		# 第二位 = 0（普通） 1（奖励）  除第六组需单独判断外
-			if group == str(judge_stage) and evid_id not in owned:
+			typ = evid_id[1]		# 第二位 = 0（普通） 1（奖励）  除第六组需单独判断外
+
+			# 正确性的前提是 all_evidence 升序排列
+			if group == str(judge_stage) and typ == '0' and evid_id not in owned:
 				return self.stage
+			if group == str(judge_stage) and typ == '1' and evid_id not in owned:
+				if self.user.all_evidence[str(evid_id)]["type"] == "证言":
+					self.user.has_evidence_testimony.append(str(evid_id))
+				else:
+					self.user.has_evidence_others.append(str(evid_id))
 		
 		self.stage += 1
 		return self.stage	
