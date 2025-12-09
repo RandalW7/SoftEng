@@ -5,10 +5,20 @@ from app.services import GameManager
 # from app.services.NPC import judge_answer
 import logging
 
+from typing import List, Dict, Any
+
 api_bp = Blueprint("api", __name__, url_prefix="/api")
 evidence_bp = Blueprint("evidence", __name__, url_prefix="/api/evidence")
 logger = logging.getLogger(__name__)
 
+@api_bp.route("/chat", methods=["POST"])
+def forward_chat():
+    data: dict = request.get_json()
+    if data is None:
+        return jsonify({"error": "Invalid or missing JSON body"}), 400
+        
+    response = GameManager.chat(npc_name=data.get("npc", ""), question=data.get("question", ""), use_evidences=data.get("evidences", []))
+    return jsonify(response)
 
 # @api_bp.route("/chat", methods=["POST"])
 # def forward_chat():
@@ -66,3 +76,11 @@ def get_others():
 # def forward_answer():
 #     data: dict = request.get_json()
 #     return jsonify({"response": judge_answer(**data)})
+@api_bp.route("/answer", methods=["POST"])
+def forward_answer():
+    data: dict = request.get_json()
+    if data is None:
+        return jsonify({"error": "Invalid or missing JSON body"}), 400
+
+    response = GameManager.end_game(murderer=data.get("murderer", ""), motivation=data.get("motivation", ""), method=data.get("method", ""))
+    return jsonify(response)

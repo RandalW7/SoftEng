@@ -101,7 +101,7 @@ class Manager:
         self.scene_ctl = Scene()  # 用 scene.json 初始化
 
         with open(Path("./data/evidences.json"), "r", encoding="utf-8") as f:
-            data = json.load(f)
+            data: dict = json.load(f)
         self.all_other_evidences = {
             eid for eid, info in data["evidences"].items() 
             if info.get("type") != "证言"
@@ -142,15 +142,20 @@ class Manager:
             
         return {'response': response, 'evidence': new_evidences}
     
-    def end_game(self, murderer: str, motivation: str, method: str) -> bool:
+    def end_game(self, murderer: str, motivation: str, method: str) -> Dict[str, Any]:
         correct = judge_answer(murderer=murderer, motivation=motivation, method=method)
 
         #TODO: Save replay to given file path
+        #TODO: score calculation
+        pre_score = 100
 
-        if(correct[0] and correct[1] and correct[2]):
-            return True
+        if(correct[0] and correct[2]):
+            if(correct[1]):
+                return {'result': True, 'score': pre_score} 
+            else:
+                return {'result': True, 'score': pre_score * 0.6}
         else: 
-            return False
+            return {'result': False, 'score': 0}
 
 
 
