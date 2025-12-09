@@ -1,6 +1,7 @@
 from typing import List, Dict, Any
 import json
 
+
 class User:
     def __init__(self, username) -> None:
         self.username: str = username       # 可删
@@ -8,6 +9,10 @@ class User:
         self.has_evidence_others: List[str] = []        # 非证言类线索
         self.all_evidence: Dict[str, Dict] = {}            # 所有线索，不区分证言 or 非证言
         self.action_log: List[Dict[str, Any]] = []        # 玩家操作记录
+
+        with open("evidences.json", "r", encoding="utf-8") as f:
+            data = json.load(f)["evidences"]
+        self.all_evidence = data.get
 
     def check(self, need_evidence: List[str]) -> List[str]:
         """返回缺失的证据编号"""
@@ -53,12 +58,6 @@ class User:
             if ev in self.has_evidence_testimony:
                 result += 1
         return result
-
-    def get_all_evidence(self) -> None:
-        '''读取 evidences.json 到 all_evidence 中'''
-        with open("evidences.json", "r", encoding="utf-8") as f:
-            data = json.load(f)["evidences"]
-        self.all_evidence = data.get
 
     def check_and_unlock(self, user):
         '''根据 trigger 自动解锁新线索。'''
