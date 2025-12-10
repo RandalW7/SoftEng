@@ -10,7 +10,7 @@ class User:
         self.all_evidence: Dict[str, Dict] = {}            # 所有线索，不区分证言 or 非证言
         self.action_log: List[Dict[str, Any]] = []        # 玩家操作记录
 
-        with open("evidences.json", "r", encoding="utf-8") as f:
+        with open("./data/evidences.json", "r", encoding="utf-8") as f:
             data = json.load(f)["evidences"]
         self.all_evidence = data.get
 

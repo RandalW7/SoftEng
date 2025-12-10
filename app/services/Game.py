@@ -1,6 +1,7 @@
 from .User import User
 from .Guardian import Guardian
 from .Scene import Scene
+from .Stage import Stage
 from .NPC import NPCs, judge_answer
 from typing import List, Dict, Any
 from pathlib import Path
@@ -10,6 +11,7 @@ import struct
 import sys
 import logging
 
+logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # 发送数据包给 Judger
@@ -100,6 +102,8 @@ class Manager:
         self.guardian = Guardian()
         self.scene_ctl = Scene()  # 用 scene.json 初始化
 
+        self.stage_ctl = Stage(self.user)
+
         with open(Path("./data/evidences.json"), "r", encoding="utf-8") as f:
             data: dict = json.load(f)
         self.all_other_evidences = {
@@ -114,15 +118,17 @@ class Manager:
         """
         # Validate: NPC name & availability, evidence availability, //question legality
         if npc_name not in self.npclist:
-            return {'response': "NPC不存在", 'evidence': []}
+            return {'response': "NPC不存在"}
         npc = self.npclist[npc_name]
 
         if npc.is_hidden:
-            return {'response': "NPC未解锁", 'evidence': []}
+            return {'response': "NPC未解锁"}
         if not set(use_evidences).issubset(self.all_other_evidences):
-            return {'response': "所选证言证据不存在或者非证言", 'evidence': []}
-        if not self.user.check(use_evidences):
-            return {'response': "所选证据未获得", 'evidence': []}        
+            return {'response': "所选证言证据不存在或者非证言"}
+        
+        logger.info(self.user.check(use_evidences))
+        if self.user.check(use_evidences):
+            return {'response': "所选证据未获得"}        
 
         new_evidences, response = npc.chat(use_evidences + self.user.has_evidence_testimony, question)
 
@@ -139,8 +145,10 @@ class Manager:
             self.npclist["萧定刚"].reveal()
 
         self.user.check_and_unlock(self.user)
+
+        self.stage_ctl.update_stage()
             
-        return {'response': response, 'evidence': new_evidences}
+        return {'response': response}
     
     def end_game(self, murderer: str, motivation: str, method: str) -> Dict[str, Any]:
         correct = judge_answer(murderer=murderer, motivation=motivation, method=method)
@@ -156,6 +164,9 @@ class Manager:
                 return {'result': True, 'score': pre_score * 0.6}
         else: 
             return {'result': False, 'score': 0}
+        
+    def show_npcs(self):
+        return [npcname for npcname, npc in self.npclist.items() if npc.is_hidden is False]
 
 
 

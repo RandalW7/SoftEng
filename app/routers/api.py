@@ -72,6 +72,14 @@ def get_others():
         "evidences": GameManager.user.get_other_evidences()
     })
 
+@api_bp.route("/npc", methods=["GET"])
+def get_visible_npcs():
+    return jsonify(GameManager.show_npcs())
+
+@api_bp.route("/stage", methods=["GET"])
+def get_current_stage():
+    return jsonify({"stage": GameManager.stage_ctl.stage})
+
 
 # For testing only
 # @api_bp.route("/answer", methods=["POST"])
