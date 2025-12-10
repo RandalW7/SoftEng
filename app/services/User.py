@@ -4,35 +4,38 @@ import json
 
 class User:
     def __init__(self, username) -> None:
-        self.username: str = username       # 可删
-        self.has_evidence_testimony: List[str] = []     # 证言类线索
-        self.has_evidence_others: List[str] = []        # 非证言类线索
-        self.all_evidence: Dict[str, Dict] = {}            # 所有线索，不区分证言 or 非证言
-        self.action_log: List[Dict[str, Any]] = []        # 玩家操作记录
+        self.username: str = username  # 可删
+        self.has_evidence_testimony: List[str] = []  # 证言类线索
+        self.has_evidence_others: List[str] = []  # 非证言类线索
+        self.all_evidence: Dict[str, Dict] = {}  # 所有线索，不区分证言 or 非证言
+        self.action_log: List[Dict[str, Any]] = []  # 玩家操作记录
 
-        with open("evidences.json", "r", encoding="utf-8") as f:
+        with open("./data/evidences.json", "r", encoding="utf-8") as f:
             data = json.load(f)["evidences"]
         self.all_evidence = data.get
 
     def check(self, need_evidence: List[str]) -> List[str]:
         """返回缺失的证据编号"""
-        return [e for e in need_evidence 
-                if e not in self.has_evidence_testimony 
-                and e not in self.has_evidence_others]
+        return [
+            e
+            for e in need_evidence
+            if e not in self.has_evidence_testimony
+            and e not in self.has_evidence_others
+        ]
 
     def save(self, **kwargs) -> bool:
-        '''记录玩家的一次行为。kwargs 可包含：
-            - new_evidence_testimony: list[str]    也可以用 int，一次应该不会触发多条
-            - new_evidence_others: List[str]
-            - show_evidence: list[str]      玩家在本次对话中出示的线索
-            - npc: str                      本次与玩家对话的 npc
-            - text_ques: str                问
-            - text_answ: str                答
-        '''
+        """记录玩家的一次行为。kwargs 可包含：
+        - new_evidence_testimony: list[str]    也可以用 int，一次应该不会触发多条
+        - new_evidence_others: List[str]
+        - show_evidence: list[str]      玩家在本次对话中出示的线索
+        - npc: str                      本次与玩家对话的 npc
+        - text_ques: str                问
+        - text_answ: str                答
+        """
         action_id = len(self.action_log)
         entry = {"action_id": action_id, **kwargs}
         self.action_log.append(entry)
-        
+
         if "new_evidence_testimony" in kwargs:
             for ev in kwargs["new_evidence_testimony"]:
                 if ev not in self.has_evidence_testimony:
@@ -44,11 +47,11 @@ class User:
         return True
 
     def replay(self) -> list[dict]:
-        '''返回玩家操作日志，用于回放'''
+        """返回玩家操作日志，用于回放"""
         return self.action_log
 
     def count_achievements(self) -> int:
-        '''统计证言类线索中包含成就的数量 (用于结束时判分)'''
+        """统计证言类线索中包含成就的数量 (用于结束时判分)"""
         result = 0
         with open("achievements.json", "r", encoding="utf-8") as f:
             achievements = json.load(f)["achievements"]
@@ -60,7 +63,7 @@ class User:
         return result
 
     def check_and_unlock(self, user):
-        '''根据 trigger 自动解锁新线索。'''
+        """根据 trigger 自动解锁新线索。"""
 
         unlocked = []  # 本次自动解锁的线索ID
 
@@ -71,7 +74,7 @@ class User:
             changed = False
             for evid_id, info in self.all_evidence.items():
                 if evid_id in owned:
-                    continue   # 已经拥有
+                    continue  # 已经拥有
 
                 trigger_list = info.get("trigger", [])
 
@@ -85,12 +88,12 @@ class User:
 
                     owned.add(evid_id)
                     unlocked.append(evid_id)
-                    changed = True   # 可能连续触发
+                    changed = True  # 可能连续触发
 
         return unlocked
 
     def get_testimony_page(self, page: int = 1, page_size: int = 10):
-        '''证言类线索分页返回'''
+        """证言类线索分页返回"""
         total = len(self.has_evidence_testimony)
         start = (page - 1) * page_size
         end = start + page_size
@@ -106,14 +109,14 @@ class User:
                 {
                     "id": evid_id,
                     "name": self.all_evidence[evid_id]["name"],
-                    "type": self.all_evidence[evid_id]["type"]
+                    "type": self.all_evidence[evid_id]["type"],
                 }
                 for evid_id in items
-            ]
+            ],
         }
 
     def get_other_evidences(self):
-        '''返回所有非证言类线索（无需分页） 这里只返回前端需要用到的信息'''
+        """返回所有非证言类线索（无需分页） 这里只返回前端需要用到的信息"""
         return [
             {
                 "id": evid_id,
@@ -124,4 +127,3 @@ class User:
             }
             for evid_id in self.has_evidence_others
         ]
-
