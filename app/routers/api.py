@@ -6,7 +6,16 @@ from app.services import GameManager
 import logging
 
 api_bp = Blueprint("api", __name__, url_prefix="/api")
+evidence_bp = Blueprint("evidence", __name__, url_prefix="/api/evidence")
+stage_bp = Blueprint("stage", __name__, url_prefix="/api/stage")
+
 logger = logging.getLogger(__name__)
+
+
+@api_bp.route("/npc", methods=["GET"])
+def get_available_npc():
+    """获取当前可见 NPC"""
+    return jsonify(list(NPCs.keys()))
 
 
 @api_bp.route("/chat", methods=["POST"])
@@ -47,7 +56,22 @@ def forward_chat():
     return response or Response()
 
 
-evidence_bp = Blueprint("evidence", __name__, url_prefix="/api/evidence")
+@api_bp.route("/answer", methods=["POST"])
+def submit_answer():
+    data = request.get_json()
+    murderer = data.get("murderer")
+    motivation = data.get("motivation")
+    method = data.get("method")
+
+    # TODO：实现判题逻辑
+    
+    result = {
+        "murderer": False,
+        "motivation": False,
+        "method": False
+    }
+
+    return jsonify(result)    
 
 
 @evidence_bp.route("/testimony", methods=["GET"])
@@ -63,6 +87,26 @@ def get_others():
     return jsonify({
         "evidences": GameManager.user.get_other_evidences()
     })
+
+
+@stage_bp.route("", methods=["GET"])
+def get_stage():
+    """
+    返回当前 stage。
+    Stage.update_stage() 负责自动推进 stage。
+    """
+    stage_manager: Stage = GameManager.stage
+    new_stage = stage_manager.update_stage()
+    return jsonify({"stage": new_stage})
+
+
+@stage_bp.route("/marks", methods=["GET"])
+def get_question_marks():
+    """
+    获取所有 NPC 的 question_mark 状态
+    """
+    marks = {name: npc.question_mark for name, npc in NPCs.items()}
+    return jsonify(marks)
 
 
 # For testing only

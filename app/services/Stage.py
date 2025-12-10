@@ -1,13 +1,15 @@
 from typing import Dict, List, Any
+from app.services.NPC import NPCs
 from .User import User
 from .NPC.npc import NPC
 
 class Stage:
 	def __init__(self, user) -> None:
 		self.user: User = user     # 保存 User 实例，之后可随时访问
-		self.stage: int = 0
+		self.stage: int = 1		   # 初态为 1 (0 阶段没有线索需要解锁)，终态为 9 (收集完 8 的全部线索)
 		
 	def update_stage(self) -> int:
+		'''若当前阶段所有线索均被解锁，则进入下一阶段 (同时需要手动重置所有 npc 的 question_mark)'''
 		judge_stage = self.stage + 1
 		owned = set(
 			self.user.has_evidence_testimony +
@@ -42,9 +44,12 @@ class Stage:
 					self.user.has_evidence_others.append(str(evid_id))
 		
 		self.stage += 1
+		for npc in NPCs.values():
+			npc.question_mark = True
+			
 		return self.stage	
 
-	def update_npc_question_marks(self, user: User, npc: NPC) -> None:
+	def update_npc_question_marks(self, npc: NPC) -> None:
 		"""
 		每个 NPC 有若干证言线索，如果这些线索全部被玩家获得 → question_mark=False
 		否则为 True
@@ -52,18 +57,18 @@ class Stage:
 		owned = set(self.user.has_evidence_testimony)
 
 		inform = {
-			"FanMinMin": ["104", "206", "304", "307", "407", "505", "600", "601"],
-			"DengDaLing": ["102", "204", "302", "401", "503", "602", "801"],
-			"CuiAnYan": ["203", "402", "404", "502", "703", "704"],
-			"BaiJingTing": ["202", "301", "305", "405", "603", "701", "705", "802"],
-			"XiaoDingAng": ["101", "201", "501", "504", "611"],
-			"XiaoDingGang": ["621"],
-			"YeWenXiao": ["103", "205", "303", "306", "403", "406", "506", "702"]
+			"FanMinMin": {"1": ["104"], "2": ["206"], "3": ["304", "307"], "4": ["407"], "5": ["505"], "6": ["600", "601"], "7": [], "8": []},
+			"DengDaLing": {"1": ["102"], "2": ["204"], "3": ["302"], "4": ["401"], "5": ["503"], "6": ["602"], "7":[], "8": ["801"]},
+			"CuiAnYan": {"1": [], "2": ["203"], "3": [], "4": ["402", "404"], "5": ["502"], "6": [], "7": ["703", "704"], "8": []},
+			"BaiJingTing": {"1": [], "2": ["202"], "3": ["301", "305"], "4": ["405"], "5": [], "6": ["603"], "7": ["701", "705"], "8": ["802"]},
+			"XiaoDingAng": {"1": ["101"], "2": ["201"], "3": [], "4": [], "5": ["501", "504"], "6": ["611"], "7": [], "8": []},
+			"XiaoDingGang": {"1": [], "2": [], "3": [], "4": [], "5": [], "6": ["621"], "7": [], "8": []},
+			"YeWenXiao": {"1": ["103"], "2": ["205"], "3": ["303", "306"], "4": ["403", "406"], "5": ["506"], "6": [], "7": ["702"], "8": []}
 		}
 
 		for npc_name, clues in inform.items():
 			if npc_name == npc.name:
-				for each_clue in clues:
+				for each_clue in clues[str(self.stage)]:
 					if each_clue not in owned:
 						npc.question_mark = True
 						return
