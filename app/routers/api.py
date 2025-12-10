@@ -1,6 +1,7 @@
 from flask import Blueprint, jsonify, request, Response
-from app.services.NPC import NPCs
+from app.services.NPC import NPCs, judge_answer
 from app.services import GameManager
+from app.services.Stage import Stage
 
 # from app.services.NPC import judge_answer
 import logging
@@ -59,19 +60,22 @@ def forward_chat():
 @api_bp.route("/answer", methods=["POST"])
 def submit_answer():
     data = request.get_json()
-    murderer = data.get("murderer")
-    motivation = data.get("motivation")
-    method = data.get("method")
+    murderer: str = data.get("murderer")
+    motivation: str = data.get("motivation")
+    method: str = data.get("method")
 
-    # TODO：实现判题逻辑
-    
+    # 判题逻辑
+    murderer_result, motivation_result, method_result = judge_answer(
+        murderer=murderer, motivation=motivation, method=method
+    )
+
     result = {
-        "murderer": False,
-        "motivation": False,
-        "method": False
+        "murderer": murderer_result,
+        "motivation": motivation_result,
+        "method": method_result,
     }
 
-    return jsonify(result)    
+    return jsonify(result)
 
 
 @evidence_bp.route("/testimony", methods=["GET"])
@@ -84,9 +88,7 @@ def get_testimony():
 
 @evidence_bp.route("/others", methods=["GET"])
 def get_others():
-    return jsonify({
-        "evidences": GameManager.user.get_other_evidences()
-    })
+    return jsonify({"evidences": GameManager.user.get_other_evidences()})
 
 
 @stage_bp.route("", methods=["GET"])
