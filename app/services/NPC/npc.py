@@ -23,6 +23,7 @@ class NPC:
         self._sys_prompt: str = _sys_prompt
         self._dialogues: list[dict] = _dialogues
         self.is_hidden: bool = _is_hidden
+        self.question_mark: bool = True
 
     def _embed_questions(self) -> None:
         """Embed builtin dialogue questions"""
