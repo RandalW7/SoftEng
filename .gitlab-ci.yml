@@ -27,7 +27,7 @@ before_script:
   - pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 
-pytest:
+test:
   stage: test
   script:
     # 运行完整的 pytest 测试套件（使用 pytest.ini 配置，测试路径为 tests/）
