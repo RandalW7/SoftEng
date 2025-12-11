@@ -1,14 +1,17 @@
 from .User import User
 from .Guardian import Guardian
 from .Scene import Scene
-from .NPC import NPCs
+from .Stage import Stage
+from .NPC import NPCs, judge_answer
 from typing import List, Dict, Any
+from pathlib import Path
 
 import json
 import struct
 import sys
 import logging
 
+logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # 发送数据包给 Judger
@@ -99,50 +102,74 @@ class Manager:
         self.guardian = Guardian()
         self.scene_ctl = Scene()  # 用 scene.json 初始化
 
+        self.stage_ctl = Stage(self.user)
+
+        with open(Path("./data/evidences.json"), "r", encoding="utf-8") as f:
+            data: dict = json.load(f)
+        self.all_other_evidences = {
+            eid for eid, info in data["evidences"].items() 
+            if info.get("type") != "证言"
+        }
+
     def chat(self, npc_name: str, question: str, use_evidences: List[str]) -> Dict[str, Any]:
-        """使用指定证据与指定的NPC对话，返回NPC的回答，按需更新已有线索。
+        """使用指定证据与指定的NPC对话，返回NPC的回答，按需更新已有线索。若所得线索触发“系列线索”或解锁npc，则一并更新。
             会验证玩家是否拥有使用的证据；
-            会调用Guardian验证输入合法性。
-            - use_evidences: 使用的证据ID列表，int类型
+            - use_evidences: 使用的证据ID列表 (List[str])
         """
-        # Validate: NPC name, eveidence availability, question legality
+        # Validate: NPC name & availability, evidence availability, //question legality
         if npc_name not in self.npclist:
-            return {'response': "NPC不存在", 'evidence': []}
-        if not self.user.check(use_evidences):
-            return {'response': "所选证据不存在或未获得", 'evidence': []}
-        if not self.guardian.safe(question):
-            return {'response': "输入不合法", 'evidence': []}
-        
+            return {'response': "NPC不存在"}
         npc = self.npclist[npc_name]
 
-        matched_response: int | None = npc.match_builtin_response(question, use_evidences)
-        if matched_response is not None:
-            logger.info(
-                f"Matched response {matched_response} for {npc_name} with {use_evidences}"
-            )
-            response = npc.dialogues[matched_response]["response"]["reply"]
-            # user add evidence npc.dialogues[matched_response]["response"]["unlock"]
-            self.user.save(
-                new_evidence=npc.dialogues[matched_response]["response"]["unlock"]
-            )
+        if npc.is_hidden:
+            return {'response': "NPC未解锁"}
+        if not set(use_evidences).issubset(self.all_other_evidences):
+            return {'response': "所选证言证据不存在或者非证言"}
+        
+        logger.info(self.user.check(use_evidences))
+        if self.user.check(use_evidences):
+            return {'response': "所选证据未获得"}        
 
-            return {"response": response, "evidence": npc.dialogues[matched_response]["response"]["unlock"]}
+        new_evidences, response = npc.chat(use_evidences + self.user.has_evidence_testimony, question)
 
-        logger.info(f"No matched response for {npc_name} with {use_evidences}")
-        max_try = 3
-        response = None
-        # response = jsonify({"response": npc.chat(question)})
-        for i in range(max_try):
-            try:
-                response = {"response": npc.chat(question)}
-            except Exception as e:
-                logger.warning(
-                    f"Parsing api response error: {e}. Retrying {i+1}/{max_try}..."
-                )
-            if response is not None:
-                break
-        return response or {}
+        new_other_evidences = [e for e in new_evidences if e in self.all_other_evidences]
+        new_testimony_evidences = [e for e in new_evidences if e not in self.all_other_evidences]
+
+        self.user.save(new_evidence_testimony=new_testimony_evidences, 
+                       new_evidence_others=new_other_evidences, 
+                       npc=npc_name, 
+                       text_ques=question, 
+                       text_answ=response)
+        
+        if("600" in new_evidences):
+            self.npclist["萧定刚"].reveal()
+
+        self.user.check_and_unlock(self.user)
+
+        self.stage_ctl.update_stage()
+            
+        return {'response': response}
     
+    def end_game(self, _murderer: str, _motivation: str, _method: str) -> Dict[str, Any]:
+        correct = judge_answer(murderer=_murderer, motivation=_motivation, method=_method)
+
+        #TODO: Save replay to given file path
+        #TODO: score calculation
+        pre_score:int = 100
+        score:int = pre_score
+
+        if(correct[0] and correct[2]):
+            if(not correct[1]):
+                score = int(pre_score * 0.6)
+        else: 
+            score = 0
+
+        return {"murderer": correct[0], "motivation": correct[1], "method": correct[2]}
+        
+    def show_npcs(self):
+        return [npcname for npcname, npc in self.npclist.items() if npc.is_hidden is False]
+
+
 
     def save_asking(self, question: str, answer: str, evidence: list[int]) -> bool:
         pass

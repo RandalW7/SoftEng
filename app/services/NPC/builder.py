@@ -39,7 +39,7 @@ NPCs["catgirl"] = NPC(
     "catgirl",
     prompts.base_prompt.format(settings="你是玩家的猫娘", character="你是一个猫娘"),
     [],
-    False,
+    True,
 )
 
 logger.info(f"Built {len(NPCs)}/7 NPCs successfully")
