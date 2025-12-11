@@ -91,6 +91,11 @@ def get_others():
     return jsonify({"evidences": GameManager.user.get_other_evidences()})
 
 
+@evidence_bp.route("/achievement", methods=["GET"])
+def get_achievements():
+    return jsonify({"evidences": GameManager.user.get_achievements_in_testimony()})
+
+
 @stage_bp.route("", methods=["GET"])
 def get_stage():
     """

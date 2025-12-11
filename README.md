@@ -73,6 +73,20 @@ flask run --debug
     }
     ```
 
+### 获取所有成就
+- GET /api/evidence/achievement
+  - body: None
+  - response: 
+    ```
+    {
+      "evidences": [
+        {"id": "301", "series": 3, "name": "evid_name", "type": "evid_type", "content": "evid_content"},
+        {"id": "401", "series": 4, "name": "evid_name", "type": "evid_type", "content": "evid_content"}
+      ]
+    }
+    ```
+ 
+
 ### 获取当前 stage 
 - GET /api/stage
   - body: None

@@ -94,7 +94,12 @@ class User:
 
     def get_testimony_page(self, page: int = 1, page_size: int = 10):
         """证言类线索分页返回"""
-        total = len(self.has_evidence_testimony)
+        testimony_items = [
+            evid_id for evid_id in self.has_evidence_testimony
+            if not self.all_evidence[evid_id]["ifAchivementTrigger"]
+        ]
+
+        total = len(testimony_items)
         start = (page - 1) * page_size
         end = start + page_size
 
@@ -126,4 +131,17 @@ class User:
                 "content": self.all_evidence[evid_id]["content"],
             }
             for evid_id in self.has_evidence_others
+        ]
+
+    def get_achievements_in_testimony(self):
+        """返回所有成就 (成就都属于证言类型) 这里只返回前端需要用到的信息"""
+        return [
+            {
+                "id": evid_id,
+                "series": self.all_evidence[evid_id]["series"],
+                "name": self.all_evidence[evid_id]["name"],
+                "type": self.all_evidence[evid_id]["type"],
+                "content": self.all_evidence[evid_id]["content"],
+            }
+            for evid_id in self.has_evidence_testimony if self.all_evidence[evid_id]["ifAchivementTrigger"] is True
         ]
