@@ -12,7 +12,7 @@ class User:
 
         with open("./data/evidences.json", "r", encoding="utf-8") as f:
             data = json.load(f)["evidences"]
-        self.all_evidence = data.get
+        self.all_evidence = data
 
     def check(self, need_evidence: List[str]) -> List[str]:
         """返回缺失的证据编号"""

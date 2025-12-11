@@ -150,20 +150,21 @@ class Manager:
             
         return {'response': response}
     
-    def end_game(self, murderer: str, motivation: str, method: str) -> Dict[str, Any]:
-        correct = judge_answer(murderer=murderer, motivation=motivation, method=method)
+    def end_game(self, _murderer: str, _motivation: str, _method: str) -> Dict[str, Any]:
+        correct = judge_answer(murderer=_murderer, motivation=_motivation, method=_method)
 
         #TODO: Save replay to given file path
         #TODO: score calculation
-        pre_score = 100
+        pre_score:int = 100
+        score:int = pre_score
 
         if(correct[0] and correct[2]):
-            if(correct[1]):
-                return {'result': True, 'score': pre_score} 
-            else:
-                return {'result': True, 'score': pre_score * 0.6}
+            if(not correct[1]):
+                score = int(pre_score * 0.6)
         else: 
-            return {'result': False, 'score': 0}
+            score = 0
+
+        return {"murderer": correct[0], "motivation": correct[1], "method": correct[2]}
         
     def show_npcs(self):
         return [npcname for npcname, npc in self.npclist.items() if npc.is_hidden is False]

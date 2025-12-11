@@ -85,7 +85,7 @@ def get_stage():
     返回当前 stage。
     Stage.update_stage() 负责自动推进 stage。
     """
-    stage_manager: Stage = GameManager.stage
+    stage_manager: Stage = GameManager.stage_ctl
     new_stage = stage_manager.update_stage()
     return jsonify({"stage": new_stage})
 
@@ -102,19 +102,6 @@ def get_question_marks():
 def get_visible_npcs():
     return jsonify(GameManager.show_npcs())
 
-@api_bp.route("/stage", methods=["GET"])
-def get_current_stage():
-    return jsonify({"stage": GameManager.stage_ctl.stage})
-
-@api_bp.route("/npc", methods=["GET"])
-def get_visible_npcs():
-    return jsonify(GameManager.show_npcs())
-
-@api_bp.route("/stage", methods=["GET"])
-def get_current_stage():
-    return jsonify({"stage": GameManager.stage_ctl.stage})
-
-
 # For testing only
 # @api_bp.route("/answer", methods=["POST"])
 # def forward_answer():
@@ -125,6 +112,6 @@ def forward_answer():
     data: dict = request.get_json()
     if data is None:
         return jsonify({"error": "Invalid or missing JSON body"}), 400
-
-    response = GameManager.end_game(murderer=data.get("murderer", ""), motivation=data.get("motivation", ""), method=data.get("method", ""))
+    logger.info(f"Received answer data: murderer-{data.get("murderer", "")}, motiv-{data.get("motivation", "")}, method-{data.get("method", "")}")
+    response = GameManager.end_game(_murderer=data.get("murderer", ""), _motivation=data.get("motivation", ""), _method=data.get("method", ""))
     return jsonify(response)
