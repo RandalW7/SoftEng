@@ -412,8 +412,8 @@ class TestUserEvidenceViews:
         user = User("Test")
         # Inject a tiny in-memory evidence index instead of relying on the JSON shape
         user.all_evidence = {
-            "101": {"name": "证言A", "type": "证言"},
-            "102": {"name": "证言B", "type": "证言"},
+            "101": {"name": "证言A", "type": "证言", "series": 1, "ifAchivementTrigger": False},
+            "102": {"name": "证言B", "type": "证言", "series": 1, "ifAchivementTrigger": False},
         }
         user.has_evidence_testimony = ["101", "102"]
 

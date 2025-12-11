@@ -1,6 +1,6 @@
 from flask import Flask
 from .extensions import db, migrate
-from .routers import main_bp, api_bp, evidence_bp
+from .routers import main_bp, api_bp, evidence_bp, stage_bp
 from dotenv import load_dotenv
 import logging
 
@@ -26,3 +26,4 @@ migrate.init_app(app, db)
 app.register_blueprint(main_bp)
 app.register_blueprint(api_bp)
 app.register_blueprint(evidence_bp)
+app.register_blueprint(stage_bp)

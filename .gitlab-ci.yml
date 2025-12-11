@@ -26,11 +26,12 @@ before_script:
   - pip install --upgrade pip
   - pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 
-smoke_test:
+
+pytest:
   stage: test
   script:
-    # 运行你刚才写的 Flask 冒烟测试
-    - python smoke_test.py
+    # 运行完整的 pytest 测试套件（使用 pytest.ini 配置，测试路径为 tests/）
+    - pytest
   only:
     - branches
     - merge_requests

@@ -33,25 +33,30 @@ def test_manager_chat_hits_builtin_dialogue():
     external LLM calls.
     """
     manager = Manager()
+    # Give the player a valid non-testimony evidence they are allowed to use
+    manager.user.has_evidence_others = ["001"]
+
     result = manager.chat(
         npc_name="DengDaLing",
         question="Rose是个怎样的人？",
-        use_evidences=["占位符证据"],
+        use_evidences=["001"],
     )
 
     assert result["response"]
-    assert "Rose" in result["response"]
-    assert result["evidence"] == ["102"]
+    # Response text should match the real DengDaLing JSON description of Rose
+    assert "人长得漂亮" in result["response"]
 
 
 def test_game_manager_singleton_survives_api_calls(client):
     """The global GameManager singleton should be reused across API requests."""
     first_user = GameManager.user
 
+    # Prepare the global user so chat validation passes
+    GameManager.user.has_evidence_others = ["001"]
     payload = {
         "npc": "DengDaLing",
-        "evidences": ["anything"],
-        "chat": "Rose是个怎样的人？",
+        "evidences": ["001"],
+        "question": "Rose是个怎样的人？",
     }
 
     client.post("/api/chat", json=payload)

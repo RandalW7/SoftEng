@@ -21,11 +21,10 @@ def test_npc_listing_uses_real_builder(client):
     assert resp.status_code == 200
     data = resp.get_json()
 
-    # All NPCs built from JSON should be visible (plus the bonus catgirl)
-    for npc_name in ["FanMinMin", "DengDaLing", "CuiAnYan", "BaiJingTing", "XiaoDingAng"]:
-        assert npc_name in data
-    assert "catgirl" in data  # added by builder
-    assert len(data) == len(NPCs)
+    # Endpoint only returns currently visible NPCs (hidden ones like catgirl are excluded)
+    visible = GameManager.show_npcs()
+    assert set(data) == set(visible)
+    assert "catgirl" not in data
 
 
 @pytest.mark.slow
@@ -34,10 +33,12 @@ def test_chat_hits_builtin_dialogue_without_mocking(client):
     Use a known question from the real JSON so the builtin matcher is hit
     and no external LLM call is required.
     """
+    # Use a real evidence ID that is classified as a non-testimony clue
+    GameManager.user.has_evidence_others = ["001"]
     payload = {
         "npc": "DengDaLing",
-        "evidences": ["dummy-evidence"],  # non-empty to satisfy Manager.check logic
-        "chat": "Rose是个怎样的人？",
+        "evidences": ["001"],
+        "question": "Rose是个怎样的人？",
     }
 
     resp = client.post("/api/chat", json=payload)
@@ -45,12 +46,13 @@ def test_chat_hits_builtin_dialogue_without_mocking(client):
     body = resp.get_json()
 
     assert "response" in body
-    assert "Rose" in body["response"]
+    # The reply text comes from the real JSON and describes Rose positively
+    assert "人长得漂亮" in body["response"]
 
     # The singleton user should record the save call in its action log
     assert len(GameManager.user.action_log) == 1
     last_entry = GameManager.user.action_log[-1]
-    assert last_entry["new_evidence"] == ["102"]
+    assert last_entry["new_evidence_testimony"] == ["102"]
 
 
 def test_evidence_endpoints_return_consistent_shape_for_new_player(client):
@@ -86,13 +88,15 @@ def test_chat_uses_llm_fallback_when_no_builtin_match(client):
     When builtin matching fails, the endpoint should call the NPC's LLM path
     (patched here to avoid real network calls) and still return a response.
     """
+    # Prepare user state so GameManager.chat validation passes
+    GameManager.user.has_evidence_others = ["001"]
     payload = {
         "npc": "DengDaLing",
-        "evidences": ["anything"],
-        "chat": "这是一个不在预设里的问题？",
+        "evidences": ["001"],
+        "question": "这是一个不在预设里的问题？",
     }
 
-    npc = NPCs["DengDaLing"]
+    npc = GameManager.npclist["DengDaLing"]
 
     with patch.object(npc, "_match_builtin_response", return_value=None), patch.object(
         npc, "_call_api", return_value="LLM回答"
@@ -111,13 +115,14 @@ def test_chat_retries_llm_up_to_three_times(client):
     If the LLM call keeps failing, the view should retry up to 3 times and
     eventually fall back to an empty 200 OK response.
     """
+    GameManager.user.has_evidence_others = ["001"]
     payload = {
         "npc": "DengDaLing",
-        "evidences": ["anything"],
-        "chat": "触发LLM失败重试",
+        "evidences": ["001"],
+        "question": "触发LLM失败重试",
     }
 
-    npc = NPCs["DengDaLing"]
+    npc = GameManager.npclist["DengDaLing"]
 
     with patch.object(npc, "_match_builtin_response", return_value=None), patch.object(
         npc, "_call_api", side_effect=Exception("Network error")
@@ -141,7 +146,8 @@ def test_answer_endpoint_uses_judger_and_returns_shape(client):
         "method": "毒杀",
     }
 
-    with patch("app.routers.api.judge_answer", return_value=(True, False, True)) as mock_judge:
+    # Patch the judge_answer function used inside GameManager.end_game
+    with patch("app.services.Game.judge_answer", return_value=(True, False, True)) as mock_judge:
         resp = client.post("/api/answer", json=payload)
 
     assert resp.status_code == 200

@@ -22,7 +22,8 @@ def test_match_builtin_response_with_exact_question():
     result = npc._match_builtin_response(question, [])
     assert result is not None
     dialogue = npc._dialogues[result]
-    assert "Rose" in dialogue["response"]["reply"]
+    # The reply content is defined in DengDaLing.json
+    assert "人长得漂亮" in dialogue["response"]["reply"]
 
 
 @pytest.mark.slow
@@ -30,7 +31,7 @@ def test_chat_returns_builtin_reply_and_unlocks_evidence():
     """npc.chat should return the builtin reply and correct unlock list."""
     npc = NPCs["DengDaLing"]
     unlocked, reply = npc.chat(["占位符"], "Rose是个怎样的人？")
-    assert "Rose" in reply
+    assert "人长得漂亮" in reply
     assert unlocked == ["102"]
 
 
