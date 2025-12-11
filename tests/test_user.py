@@ -402,3 +402,50 @@ class TestUserEdgeCases:
         log = user.replay()
         assert len(log) == 1000
 
+
+class TestUserEvidenceViews:
+    """Tests for pagination and evidence view helpers using a small fake index."""
+
+    def test_get_testimony_page_uses_all_evidence_index(self):
+        from app.services.User import User
+
+        user = User("Test")
+        # Inject a tiny in-memory evidence index instead of relying on the JSON shape
+        user.all_evidence = {
+            "101": {"name": "证言A", "type": "证言"},
+            "102": {"name": "证言B", "type": "证言"},
+        }
+        user.has_evidence_testimony = ["101", "102"]
+
+        page = user.get_testimony_page(page=1, page_size=1)
+        assert page["page"] == 1
+        assert page["page_size"] == 1
+        assert page["total"] == 2
+        assert page["total_pages"] == 2
+        assert len(page["items"]) == 1
+        assert page["items"][0]["id"] in {"101", "102"}
+
+    def test_get_other_evidences_returns_summarised_list(self):
+        from app.services.User import User
+
+        user = User("Test")
+        user.all_evidence = {
+            "001": {
+                "name": "物证A",
+                "type": "物证",
+                "series": "S1",
+                "content": "内容A",
+            },
+            "002": {
+                "name": "物证B",
+                "type": "物证",
+                "series": "S2",
+                "content": "内容B",
+            },
+        }
+        user.has_evidence_others = ["001", "002"]
+
+        others = user.get_other_evidences()
+        assert {e["id"] for e in others} == {"001", "002"}
+        assert all("series" in e and "content" in e for e in others)
+
